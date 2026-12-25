@@ -1,0 +1,12 @@
+Cross-repository test adjustment
+Started: 2026-12-26T07:21:05.339974+08:00
+Repository: /Users/cyclone/github/kumo-group/docs-ui
+
+UPDATED: src/components/promptwatch-script.test.tsx
+UPDATED: src/lib/freebuff-pixel.test.ts
+UPDATED: src/lib/tolt.test.ts
+
+PASS: all three cross-repository tests are conditional.
+PASS: component and CSP tests remain unchanged.
+Backups: /Users/cyclone/github/kumo-group/docs-ui/.migration-backups/cross-repo-tests
+Next: pnpm test

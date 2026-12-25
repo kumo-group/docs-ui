@@ -6,7 +6,7 @@
  * Run it after bumping Shiki or changing the themes:
  *
  * ```sh
- * pnpm --filter @prisma-docs/ui generate:shiki-tokens
+ * pnpm generate:shiki-tokens
  * ```
  *
  * `src/mdx/shiki-token-classes.test.ts` fails when the committed file has
@@ -40,8 +40,8 @@ import { fileURLToPath } from "node:url";
 import { createHighlighter, type ThemeRegistrationResolved } from "shiki";
 import { getTokenStyleObject } from "shiki/core";
 import { FontStyle } from "shiki/textmate";
-import { shikiTokenClassGroups } from "@prisma-docs/ui/mdx/shiki-token-classes";
-import { resolveShikiThemes } from "@prisma-docs/ui/mdx/rehype-code-options";
+import { shikiTokenClassGroups } from "@kumo-group/docs-ui/mdx/shiki-token-classes";
+import { resolveShikiThemes } from "@kumo-group/docs-ui/mdx/rehype-code-options";
 
 /**
  * The themes the MDX pipeline actually uses, read off the fumadocs defaults so
@@ -173,7 +173,7 @@ export async function generateShikiTokenCss(): Promise<string> {
     "/*",
     " * GENERATED — do not edit.",
     " *",
-    " * pnpm --filter @prisma-docs/ui generate:shiki-tokens",
+    " * pnpm generate:shiki-tokens",
     " *",
     ` * Themes: ${SHIKI_THEMES.light} + ${SHIKI_THEMES.dark}.`,
     " * Every token colour pair and font-style pair those two themes can produce.",

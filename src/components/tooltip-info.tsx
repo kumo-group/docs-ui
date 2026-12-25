@@ -1,6 +1,6 @@
 "use client";
 
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@prisma/eclipse";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@kumo-group/eclipse";
 
 interface TooltipInfoProps {
   text: string;

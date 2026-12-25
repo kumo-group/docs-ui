@@ -1,10 +1,10 @@
 import { rehypeCodeDefaultOptions, type RehypeCodeOptions } from "fumadocs-core/mdx-plugins";
-import { transformerBoxDrawing } from "@prisma-docs/ui/mdx/box-drawing";
-import { transformerShikiTokenClasses } from "@prisma-docs/ui/mdx/shiki-token-classes";
+import { transformerBoxDrawing } from "@kumo-group/docs-ui/mdx/box-drawing";
+import { transformerShikiTokenClasses } from "@kumo-group/docs-ui/mdx/shiki-token-classes";
 import {
   prismaOutputLanguage,
   transformerKumoOutputColors,
-} from "@prisma-docs/ui/mdx/prisma-output";
+} from "@kumo-group/docs-ui/mdx/prisma-output";
 
 /*
  * The current Kumo mark (apps/docs/public/logo/mark.svg), for code blocks
@@ -23,7 +23,7 @@ export const prismaMark =
 
 /**
  * `rehypeCodeOptions` for every app whose global CSS imports
- * `@prisma-docs/ui/styles` — docs, blog, eclipse and handbook. It is the fumadocs
+ * `@kumo-group/docs-ui/styles` — docs, blog, eclipse and handbook. It is the fumadocs
  * defaults plus `transformerShikiTokenClasses`, `transformerKumoOutputColors` and
  * `transformerBoxDrawing` (see those modules for why), and the `prisma-output` fence
  * language for `prisma` CLI output, highlighted as plain text.

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
@@ -106,7 +106,7 @@ test("the shared CSP allows the Freebuff tag and its requests", () => {
 
 // Ad landing pages live in every zone (e.g. /docs/postgres/npx-create-db), and
 // the tag only captures a bfcid on the page it lands on.
-test("the site, docs and blog layouts each mount the Freebuff pixel once", () => {
+test("the site, docs and blog layouts each mount the Freebuff pixel once", { skip: !existsSync(join(repoRoot, "apps/site")) }, () => {
   for (const relative of [
     "apps/site/src/app/layout.tsx",
     "apps/docs/src/app/layout.tsx",

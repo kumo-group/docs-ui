@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
@@ -148,7 +148,7 @@ test("the shared CSP allows tolt.js and the requests it makes", () => {
 });
 
 // A text/plain tag waiting for CookieYes never ran, so no click was recorded.
-test("the site and docs layouts mount ToltScript once and no inert tolt tag", () => {
+test("the site and docs layouts mount ToltScript once and no inert tolt tag", { skip: !existsSync(join(repoRoot, "apps/site")) }, () => {
   for (const relative of ["apps/site/src/app/layout.tsx", "apps/docs/src/app/layout.tsx"]) {
     const source = readFileSync(join(repoRoot, relative), "utf8");
     assert.equal(source.split("<ToltScript />").length - 1, 1, relative);

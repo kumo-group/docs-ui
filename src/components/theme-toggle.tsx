@@ -2,7 +2,7 @@
 import { Airplay, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import * as React from "react";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 
 const CHOICES = [
   { value: "light", label: "Light", Icon: Sun },

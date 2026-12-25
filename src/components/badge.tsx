@@ -1,4 +1,4 @@
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import type { ComponentProps } from "react";
 
 export function Badge({ className, ...props }: ComponentProps<"span">) {

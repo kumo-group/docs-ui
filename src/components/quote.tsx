@@ -1,4 +1,4 @@
-import { Avatar, Separator } from "@prisma/eclipse";
+import { Avatar, Separator } from "@kumo-group/eclipse";
 import { cn } from "../lib/cn";
 export const Quote = ({
   children,

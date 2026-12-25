@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
@@ -26,7 +26,7 @@ test("the snippet is a native async script with Kumo's project id and errors off
   assert.ok(!html.toLowerCase().includes("cookieyes"));
 });
 
-test("site, blog, and docs mount the shared snippet instead of an inline gated tag", () => {
+test("site, blog, and docs mount the shared snippet instead of an inline gated tag", { skip: !existsSync(join(repoRoot, "apps/site")) }, () => {
   for (const relative of appLayouts) {
     const source = readFileSync(join(repoRoot, relative), "utf8");
     assert.match(

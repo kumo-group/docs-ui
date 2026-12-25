@@ -4,7 +4,7 @@ import path from "node:path";
 /**
  * The brand faces for Open Graph cards: Sora (display), Inter (body and
  * kicker), Mona Sans Mono (code and API paths). satori, behind `next/og`,
- * cannot parse the woff2 variable fonts vendored in @prisma/eclipse, so each
+ * cannot parse the woff2 variable fonts vendored in @kumo-group/eclipse, so each
  * app ships static TTF cuts of those same files in `public/fonts` and this
  * reads them from disk. Disk rather than Google Fonts because the docs route
  * pre-renders one card per page at build time and must not need the network.

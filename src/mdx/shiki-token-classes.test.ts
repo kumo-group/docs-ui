@@ -140,7 +140,7 @@ test("every class the pipeline emits has a rule in the generated stylesheet", as
   for (const className of emitted) {
     assert.ok(
       css.includes(`.${className}{`),
-      `${className} has no rule in shiki-tokens.css — run pnpm --filter @prisma-docs/ui generate:shiki-tokens`,
+      `${className} has no rule in shiki-tokens.css — run pnpm --filter @kumo-group/docs-ui generate:shiki-tokens`,
     );
   }
 });
@@ -154,7 +154,7 @@ test("the committed stylesheet is what the generator produces", async () => {
   assert.equal(
     committed,
     generated,
-    "shiki-tokens.css is stale — run pnpm --filter @prisma-docs/ui generate:shiki-tokens",
+    "shiki-tokens.css is stale — run pnpm --filter @kumo-group/docs-ui generate:shiki-tokens",
   );
 });
 

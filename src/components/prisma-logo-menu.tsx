@@ -5,7 +5,7 @@ import { Menu } from "@base-ui/react/menu";
 // through tsx, which compiles files outside apps/docs with the classic JSX
 // transform, and that needs `React` in scope.
 import * as React from "react";
-import { trackCTA, type SiteSection } from "@prisma-docs/ui/lib/analytics";
+import { trackCTA, type SiteSection } from "@kumo-group/docs-ui/lib/analytics";
 // Copies of the brand kit's files (apps/site/public/brand-kit), bundled here
 // so the menu works in every zone, preview deployment, and local dev server
 // without depending on the site app serving /brand-kit.

@@ -151,7 +151,7 @@ export type AttributionChangeDetail = { attribution: UtmAttribution };
 /**
  * Subscribes to attribution changes emitted by `UtmPersistence`.
  *
- * Kept as a DOM event so `@prisma-docs/ui` does not need to depend on
+ * Kept as a DOM event so `@kumo-group/docs-ui` does not need to depend on
  * `posthog-js`; each app wires this to its own already-initialised client.
  *
  * Returns an unsubscribe function. Safe no-op during SSR.

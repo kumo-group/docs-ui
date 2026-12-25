@@ -1,5 +1,5 @@
 import type { LanguageRegistration, ShikiTransformer } from "shiki";
-import { colorizeKumoOutput } from "@prisma-docs/ui/mdx/prisma-output-colors";
+import { colorizeKumoOutput } from "@kumo-group/docs-ui/mdx/prisma-output-colors";
 
 type Element = Parameters<NonNullable<ShikiTransformer["code"]>>[0];
 type ElementContent = Element["children"][number];

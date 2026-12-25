@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Card } from "@prisma/eclipse";
+import { Badge, Card } from "@kumo-group/eclipse";
 import { cn } from "../lib/cn";
 import { AuthorAvatarGroup, type AuthorProfile } from "./author-avatar-group";
 

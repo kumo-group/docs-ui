@@ -12,11 +12,11 @@
   },
   "iconLibrary": "lucide",
   "aliases": {
-    "components": "@prisma-docs/ui/components",
-    "utils": "@prisma-docs/ui/lib/utils",
-    "hooks": "@prisma-docs/ui/hooks",
-    "lib": "@prisma-docs/ui/lib",
-    "ui": "@prisma-docs/ui/components"
+    "components": "@kumo-group/docs-ui/components",
+    "utils": "@kumo-group/docs-ui/lib/utils",
+    "hooks": "@kumo-group/docs-ui/hooks",
+    "lib": "@kumo-group/docs-ui/lib",
+    "ui": "@kumo-group/docs-ui/components"
   },
   "menuColor": "default",
   "menuAccent": "subtle",

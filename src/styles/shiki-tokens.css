@@ -1,7 +1,7 @@
 /*
  * GENERATED — do not edit.
  *
- * pnpm --filter @kumo-group/docs-ui generate:shiki-tokens
+ * pnpm generate:shiki-tokens
  *
  * Themes: github-light + github-dark.
  * Every token colour pair and font-style pair those two themes can produce.

@@ -1,4 +1,4 @@
-import { Avatar } from "@prisma/eclipse";
+import { Avatar } from "@kumo-group/eclipse";
 
 export type AuthorProfile = {
   name: string;

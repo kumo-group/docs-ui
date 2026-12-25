@@ -1,8 +1,8 @@
 "use client";
 import React from "react";
 
-import { Button, Input } from "@prisma/eclipse";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { Button, Input } from "@kumo-group/eclipse";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { useNewsletter } from "../hooks/use-newsletter";
 
 type ColorType = "orm" | "ppg" | undefined;

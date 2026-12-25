@@ -1,7 +1,7 @@
 "use client";
 import { Popover as Primitive } from "@base-ui/react/popover";
 import * as React from "react";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 
 const Popover = Primitive.Root;
 
