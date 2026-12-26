@@ -29,6 +29,9 @@ interface Fixture {
   }[];
 }
 
+// Preserve the shared fixture's site-specific internal-domain cases.
+const fixtureInternalDomains = ["kumose.cc"];
+
 // The Console runs the same file against its copy of the classifier.
 const fixture = JSON.parse(
   readFileSync(new URL("./source.fixture.json", import.meta.url), "utf8"),
@@ -43,13 +46,18 @@ test("the fixture is v1 and only expects values from the list", () => {
 
 for (const { name, input, expected } of fixture.classify) {
   test(`classifySource: ${name}`, () => {
-    assert.equal(classifySource(input), expected);
+    assert.equal(classifySource({ ...input, internalDomains: fixtureInternalDomains }), expected);
   });
 }
 
 for (const { name, query, referrer, expected } of fixture.params) {
   test(`sourceFromParams: ${name}`, () => {
-    assert.deepEqual(sourceFromParams(new URLSearchParams(query), referrer), expected);
+    assert.deepEqual(
+      sourceFromParams(new URLSearchParams(query), referrer, {
+        internalDomains: fixtureInternalDomains,
+      }),
+      expected,
+    );
   });
 }
 

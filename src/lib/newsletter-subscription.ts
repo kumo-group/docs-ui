@@ -5,11 +5,11 @@ const BREVO_API_BASE_URL = "https://api.brevo.com/v3";
 const BREVO_WORKFLOW_TIMEOUT_MS = 8_000;
 // Intentionally hardcoded to production: welcome emails triggered from previews and
 // staging still reach real inboxes, so their unsubscribe links must work in production.
-const NEWSLETTER_UNSUBSCRIBE_URL = "https://www.prisma.io/api/newsletter/unsubscribe";
+const NEWSLETTER_UNSUBSCRIBE_URL = "https://kumose.cc/api/newsletter/unsubscribe";
 
-export const PRISMA_NEWSLETTER_LIST_ID = 15;
+export const KUMO_NEWSLETTER_LIST_ID = 15;
 export const NEWSLETTER_WELCOME_TEMPLATE_ID = 228;
-export const NEWSLETTER_UNSUBSCRIBE_COOKIE_NAME = "prisma_newsletter_unsubscribe";
+export const NEWSLETTER_UNSUBSCRIBE_COOKIE_NAME = "kumo_newsletter_unsubscribe";
 export const NEWSLETTER_SOURCE_ATTRIBUTE = "NEWSLETTER_SOURCE";
 export const NEWSLETTER_CONSENT_AT_ATTRIBUTE = "NEWSLETTER_CONSENT_AT";
 export const NEWSLETTER_UNSUBSCRIBE_TOKEN_ATTRIBUTE = "NEWSLETTER_UNSUBSCRIBE_TOKEN";
@@ -250,7 +250,7 @@ async function upsertContact(
     emailBlacklisted: false,
     // `listIds` is additive per the Brevo docs — it never removes other list
     // memberships. `unlinkListIds`, used by the unsubscribe flow, is the removal field.
-    listIds: [PRISMA_NEWSLETTER_LIST_ID],
+    listIds: [KUMO_NEWSLETTER_LIST_ID],
   };
 
   if (contact) {
@@ -275,7 +275,7 @@ async function upsertContact(
 // (even though the result still reports `welcomeSent: true`). A resubscribe after
 // the window ages out receives a fresh welcome.
 async function createWelcomeIdempotencyKey(email: string): Promise<string> {
-  const input = new TextEncoder().encode(`prisma-newsletter-welcome:${email}`);
+  const input = new TextEncoder().encode(`kumo-newsletter-welcome:${email}`);
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", input)).slice(0, 16);
 
   // UUID v8 reserves the version for application-defined deterministic identifiers.
@@ -327,7 +327,7 @@ export async function subscribeToKumoNewsletter({
 
   const contact = await getContact(transport, normalizedEmail);
 
-  if (contact?.listIds.includes(PRISMA_NEWSLETTER_LIST_ID) && !contact.emailBlacklisted) {
+  if (contact?.listIds.includes(KUMO_NEWSLETTER_LIST_ID) && !contact.emailBlacklisted) {
     return { status: "already_subscribed", welcomeSent: false };
   }
 
@@ -387,7 +387,7 @@ export async function unsubscribeFromKumoNewsletter({
 
   const contact = parseContact(contacts[0]);
   if (!contact.email) return { status: "invalid_token" };
-  if (!contact.listIds.includes(PRISMA_NEWSLETTER_LIST_ID)) {
+  if (!contact.listIds.includes(KUMO_NEWSLETTER_LIST_ID)) {
     return { status: "already_unsubscribed" };
   }
 
@@ -395,7 +395,7 @@ export async function unsubscribeFromKumoNewsletter({
     transport,
     "newsletter unsubscribe",
     `${BREVO_API_BASE_URL}/contacts/${encodeURIComponent(contact.email)}?identifierType=email_id`,
-    { method: "PUT", body: { unlinkListIds: [PRISMA_NEWSLETTER_LIST_ID] } },
+    { method: "PUT", body: { unlinkListIds: [KUMO_NEWSLETTER_LIST_ID] } },
   );
 
   return { status: "unsubscribed" };

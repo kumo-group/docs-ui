@@ -5,7 +5,8 @@
  * A variant is a label such as `control` or `test`, not an identifier, so it is
  * stored without consent, like the UTM params in `utm.ts`.
  */
-export const EXPERIMENT_STORAGE_KEY = "prisma_experiment_variants";
+export const EXPERIMENT_STORAGE_KEY = "kumo_experiment_variants";
+const LEGACY_EXPERIMENT_STORAGE_KEY = "kumo_experiment_variants";
 /** One `exp_<flag-key>=<variant>` param per experiment on Console links. */
 export const EXPERIMENT_PARAM_PREFIX = "exp_";
 /** Same window as the stored UTM attribution. */
@@ -31,7 +32,12 @@ function readStoredExperiments(): StoredExperiments {
   if (typeof window === "undefined") return {};
 
   try {
-    const parsed: unknown = JSON.parse(window.localStorage.getItem(EXPERIMENT_STORAGE_KEY) ?? "{}");
+    const currentValue = window.localStorage.getItem(EXPERIMENT_STORAGE_KEY);
+    const legacyValue =
+      currentValue === null ? window.localStorage.getItem(LEGACY_EXPERIMENT_STORAGE_KEY) : null;
+    const rawValue = currentValue ?? legacyValue ?? "{}";
+    const parsed: unknown = JSON.parse(rawValue);
+
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
 
     const now = Date.now();
@@ -50,6 +56,16 @@ function readStoredExperiments(): StoredExperiments {
         stored[flag] = { variant, seenAt: seenAt as string };
       }
     }
+
+    // Migrate valid legacy data without deleting the old value.
+    if (currentValue === null && legacyValue !== null) {
+      try {
+        window.localStorage.setItem(EXPERIMENT_STORAGE_KEY, JSON.stringify(stored));
+      } catch {
+        // Keep returning the legacy data if migration cannot be persisted.
+      }
+    }
+
     return stored;
   } catch {
     return {};

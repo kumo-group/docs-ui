@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const GITHUB_API_URL = "https://api.github.com/repos/prisma/orm";
+const GITHUB_API_URL = "https://api.github.com/repos/kumo-group/docs-ui";
 
 type Repo = {
   name: string;

@@ -122,7 +122,7 @@ test("plain text keeps visible words and drops markup", () => {
 
 test("builds FAQPage and BreadcrumbList JSON-LD that round-trips through JSON", () => {
   const faq = createFaqPageJsonLd({
-    url: "https://www.prisma.io/blog/post",
+    url: "https://www.kumose.cc/blog/post",
     name: "Post FAQ",
     entries: [{ question: "Q?", answer: "A." }],
   });
@@ -134,8 +134,8 @@ test("builds FAQPage and BreadcrumbList JSON-LD that round-trips through JSON", 
   assert.equal(createFaqPageJsonLd({ url: "u", name: "n", entries: [] }), null);
 
   const crumbs = createBreadcrumbListJsonLd([
-    { name: "Blog", url: "https://www.prisma.io/blog" },
-    { name: "Post", url: "https://www.prisma.io/blog/post" },
+    { name: "Blog", url: "https://www.kumose.cc/blog" },
+    { name: "Post", url: "https://www.kumose.cc/blog/post" },
   ]);
   assert.deepEqual(
     crumbs.itemListElement.map((item) => [item.position, item.name]),

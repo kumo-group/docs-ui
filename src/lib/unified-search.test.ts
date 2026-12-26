@@ -27,13 +27,13 @@ const docsChunk = (url: string, extra: Partial<Chunk> = {}): Chunk => ({
 describe("ORM version breadcrumb", () => {
   const cases: [url: string, expectedUrl: string, breadcrumbs: string[]][] = [
     ["/docs/orm", "/docs/orm", ["[ORM Latest]", "Docs"]],
-    ["/docs/orm/prisma-schema", "/docs/orm/prisma-schema", ["[ORM Latest]", "Docs"]],
-    ["/docs/orm/v6/prisma-schema", "/docs/orm/v6/prisma-schema", ["[ORM v6]", "Docs"]],
+    ["/docs/orm/kumo-schema", "/docs/orm/kumo-schema", ["[ORM Latest]", "Docs"]],
+    ["/docs/orm/v6/kumo-schema", "/docs/orm/v6/kumo-schema", ["[ORM v6]", "Docs"]],
     ["/docs/orm/v7", "/docs/orm/v7", ["[ORM v7]", "Docs"]],
     ["orm/v7/overview", "/docs/orm/v7/overview", ["[ORM v7]", "Docs"]],
     ["/docs/orm/latest/overview", "/docs/orm/overview", ["[ORM Latest]", "Docs"]],
     ["/docs/orm/latest", "/docs/orm", ["[ORM Latest]", "Docs"]],
-    ["https://www.prisma.io/docs/orm/v6/overview/", "/docs/orm/v6/overview", ["[ORM v6]", "Docs"]],
+    ["https://www.kumose.cc/docs/orm/v6/overview/", "/docs/orm/v6/overview", ["[ORM v6]", "Docs"]],
     ["/docs/cli/v7/init", "/docs/cli/v7/init", ["Docs"]],
     ["/docs/guides/nextjs", "/docs/guides/nextjs", ["Docs"]],
     ["/docs", "/docs", ["Docs"]],
@@ -76,8 +76,8 @@ describe("searchPages", () => {
   test("trims and caps the query, and picks stores per source", async () => {
     const { searchPages, calls } = searchWith([]);
     await searchPages(`  ${"a".repeat(250)}  `);
-    await searchPages("prisma", "blog");
-    await searchPages("prisma", "docs");
+    await searchPages("kumo", "blog");
+    await searchPages("kumo", "docs");
     assert.equal((calls[0]!.query as string).length, 200);
     assert.deepEqual(calls[0]!.store_identifiers, ["website-search", "web-search", "blog-search"]);
     assert.deepEqual(calls[0]!.search_options, { rerank: true, return_metadata: true });
@@ -176,7 +176,7 @@ describe("GET", () => {
 
   test("rejects an unknown source", async () => {
     const { GET, calls } = searchWith([]);
-    const response = await GET(new Request("https://www.prisma.io/api/search?query=x&source=nope"));
+    const response = await GET(new Request("https://www.kumose.cc/api/search?query=x&source=nope"));
     assert.equal(response.status, 400);
     assert.equal(calls.length, 0);
   });
@@ -206,11 +206,11 @@ describe("GET", () => {
     "links every result under the site origin in production",
     withCleanEnv(async () => {
       const { GET } = searchWith([docsChunk("/docs/orm/a", { type: "image" })]);
-      const response = await GET(new Request("https://www.prisma.io/api/search?query=x&tag=docs"));
+      const response = await GET(new Request("https://www.kumose.cc/api/search?query=x&tag=docs"));
       const body = (await response.json()) as { url: string }[];
       assert.deepEqual(
         body.map((r) => r.url),
-        ["https://www.prisma.io/docs/orm/a"],
+        ["https://www.kumose.cc/docs/orm/a"],
       );
     }),
   );

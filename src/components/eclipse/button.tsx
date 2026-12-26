@@ -1,8 +1,3 @@
-// From the live Eclipse registry (https://eclipse.prisma.io/docs/components/button).
-// It needs the token values in styles/eclipse.css: put it inside `.eclipse`.
-// The focus ring is full strength here: Eclipse's 50% is about 2:1 on white, and
-// WCAG 1.4.11 asks for 3:1.
-
 import * as React from "react";
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva } from "class-variance-authority";

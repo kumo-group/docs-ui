@@ -144,7 +144,7 @@ export function getPaidPersonProperties(
 }
 
 /** Event dispatched on `document` whenever stored attribution changes. */
-export const ATTRIBUTION_CHANGE_EVENT = "prisma_attribution_change";
+export const ATTRIBUTION_CHANGE_EVENT = "kumo_attribution_change";
 
 export type AttributionChangeDetail = { attribution: UtmAttribution };
 

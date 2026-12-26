@@ -1,25 +1,300 @@
 {
   "name": "@kumo-group/docs-ui",
-  "version": "0.1.0",
+  "version": "0.3.0",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
-    "./postcss.config": "./postcss.config.mjs",
-    "./lib/*": "./src/lib/*.ts",
-    "./mdx/*": "./src/mdx/*.ts",
-    "./hooks/*": "./src/hooks/*.ts",
-    "./components/*": "./src/components/*.tsx",
-    "./data/*": "./src/data/*.ts",
-    "./styles": "./src/styles/globals.css",
-    "./search.css": "./src/styles/search.css",
-    "./eclipse.css": "./src/styles/eclipse.css",
-    "./brand-texture.css": "./src/styles/brand-texture.css",
-    "./assets/*": "./src/assets/*"
+    "./components/aspect-ratio": {
+      "types": "./dist/components/aspect-ratio.d.ts",
+      "import": "./dist/components/aspect-ratio.js"
+    },
+    "./components/author-avatar-group": {
+      "types": "./dist/components/author-avatar-group.d.ts",
+      "import": "./dist/components/author-avatar-group.js"
+    },
+    "./components/badge": {
+      "types": "./dist/components/badge.d.ts",
+      "import": "./dist/components/badge.js"
+    },
+    "./components/brand-grain": {
+      "types": "./dist/components/brand-grain.d.ts",
+      "import": "./dist/components/brand-grain.js"
+    },
+    "./components/button": {
+      "types": "./dist/components/button.d.ts",
+      "import": "./dist/components/button.js"
+    },
+    "./components/collapsible": {
+      "types": "./dist/components/collapsible.d.ts",
+      "import": "./dist/components/collapsible.js"
+    },
+    "./components/drawer": {
+      "types": "./dist/components/drawer.d.ts",
+      "import": "./dist/components/drawer.js"
+    },
+    "./components/dropdown-menu": {
+      "types": "./dist/components/dropdown-menu.d.ts",
+      "import": "./dist/components/dropdown-menu.js"
+    },
+    "./components/eclipse/avatar": {
+      "types": "./dist/components/eclipse/avatar.d.ts",
+      "import": "./dist/components/eclipse/avatar.js"
+    },
+    "./components/eclipse/badge": {
+      "types": "./dist/components/eclipse/badge.d.ts",
+      "import": "./dist/components/eclipse/badge.js"
+    },
+    "./components/eclipse/button": {
+      "types": "./dist/components/eclipse/button.d.ts",
+      "import": "./dist/components/eclipse/button.js"
+    },
+    "./components/eclipse/card": {
+      "types": "./dist/components/eclipse/card.d.ts",
+      "import": "./dist/components/eclipse/card.js"
+    },
+    "./components/eclipse/pagination": {
+      "types": "./dist/components/eclipse/pagination.d.ts",
+      "import": "./dist/components/eclipse/pagination.js"
+    },
+    "./components/fontawesome-web": {
+      "types": "./dist/components/fontawesome-web.d.ts",
+      "import": "./dist/components/fontawesome-web.js"
+    },
+    "./components/footer-badges": {
+      "types": "./dist/components/footer-badges.d.ts",
+      "import": "./dist/components/footer-badges.js"
+    },
+    "./components/forma-product-icons": {
+      "types": "./dist/components/forma-product-icons.d.ts",
+      "import": "./dist/components/forma-product-icons.js"
+    },
+    "./components/json-ld": {
+      "types": "./dist/components/json-ld.d.ts",
+      "import": "./dist/components/json-ld.js"
+    },
+    "./components/kumo-logo-menu": {
+      "types": "./dist/components/kumo-logo-menu.d.ts",
+      "import": "./dist/components/kumo-logo-menu.js"
+    },
+    "./components/logo-parade": {
+      "types": "./dist/components/logo-parade.d.ts",
+      "import": "./dist/components/logo-parade.js"
+    },
+    "./components/newsletter": {
+      "types": "./dist/components/newsletter.d.ts",
+      "import": "./dist/components/newsletter.js"
+    },
+    "./components/og-image": {
+      "types": "./dist/components/og-image.d.ts",
+      "import": "./dist/components/og-image.js"
+    },
+    "./components/popover": {
+      "types": "./dist/components/popover.d.ts",
+      "import": "./dist/components/popover.js"
+    },
+    "./components/post-card": {
+      "types": "./dist/components/post-card.d.ts",
+      "import": "./dist/components/post-card.js"
+    },
+    "./components/quote": {
+      "types": "./dist/components/quote.d.ts",
+      "import": "./dist/components/quote.js"
+    },
+    "./components/scroll-area": {
+      "types": "./dist/components/scroll-area.d.ts",
+      "import": "./dist/components/scroll-area.js"
+    },
+    "./components/site-nav-glyphs": {
+      "types": "./dist/components/site-nav-glyphs.d.ts",
+      "import": "./dist/components/site-nav-glyphs.js"
+    },
+    "./components/star-count": {
+      "types": "./dist/components/star-count.d.ts",
+      "import": "./dist/components/star-count.js"
+    },
+    "./components/theme-toggle": {
+      "types": "./dist/components/theme-toggle.d.ts",
+      "import": "./dist/components/theme-toggle.js"
+    },
+    "./components/tooltip-info": {
+      "types": "./dist/components/tooltip-info.d.ts",
+      "import": "./dist/components/tooltip-info.js"
+    },
+    "./components/tooltip": {
+      "types": "./dist/components/tooltip.d.ts",
+      "import": "./dist/components/tooltip.js"
+    },
+    "./components/unified-search": {
+      "types": "./dist/components/unified-search.d.ts",
+      "import": "./dist/components/unified-search.js"
+    },
+    "./components/youtube-player": {
+      "types": "./dist/components/youtube-player.d.ts",
+      "import": "./dist/components/youtube-player.js"
+    },
+    "./components/youtube": {
+      "types": "./dist/components/youtube.d.ts",
+      "import": "./dist/components/youtube.js"
+    },
+    "./data/extensions": {
+      "types": "./dist/data/extensions.d.ts",
+      "import": "./dist/data/extensions.js"
+    },
+    "./data/footer": {
+      "types": "./dist/data/footer.d.ts",
+      "import": "./dist/data/footer.js"
+    },
+    "./data/site-footer": {
+      "types": "./dist/data/site-footer.d.ts",
+      "import": "./dist/data/site-footer.js"
+    },
+    "./data/site-nav": {
+      "types": "./dist/data/site-nav.d.ts",
+      "import": "./dist/data/site-nav.js"
+    },
+    "./hooks/use-newsletter": {
+      "types": "./dist/hooks/use-newsletter.d.ts",
+      "import": "./dist/hooks/use-newsletter.js"
+    },
+    "./hooks/use-scroll-threshold": {
+      "types": "./dist/hooks/use-scroll-threshold.d.ts",
+      "import": "./dist/hooks/use-scroll-threshold.js"
+    },
+    "./hooks/use-star-count": {
+      "types": "./dist/hooks/use-star-count.d.ts",
+      "import": "./dist/hooks/use-star-count.js"
+    },
+    "./lib/acquisition.browser": {
+      "types": "./dist/lib/acquisition.browser.d.ts",
+      "import": "./dist/lib/acquisition.browser.js"
+    },
+    "./lib/acquisition": {
+      "types": "./dist/lib/acquisition.d.ts",
+      "import": "./dist/lib/acquisition.js"
+    },
+    "./lib/analytics": {
+      "types": "./dist/lib/analytics.d.ts",
+      "import": "./dist/lib/analytics.js"
+    },
+    "./lib/attribution": {
+      "types": "./dist/lib/attribution.d.ts",
+      "import": "./dist/lib/attribution.js"
+    },
+    "./lib/cn": {
+      "types": "./dist/lib/cn.d.ts",
+      "import": "./dist/lib/cn.js"
+    },
+    "./lib/consent": {
+      "types": "./dist/lib/consent.d.ts",
+      "import": "./dist/lib/consent.js"
+    },
+    "./lib/experiments": {
+      "types": "./dist/lib/experiments.d.ts",
+      "import": "./dist/lib/experiments.js"
+    },
+    "./lib/extension-markdown": {
+      "types": "./dist/lib/extension-markdown.d.ts",
+      "import": "./dist/lib/extension-markdown.js"
+    },
+    "./lib/faq-structured-data": {
+      "types": "./dist/lib/faq-structured-data.d.ts",
+      "import": "./dist/lib/faq-structured-data.js"
+    },
+    "./lib/html-text": {
+      "types": "./dist/lib/html-text.d.ts",
+      "import": "./dist/lib/html-text.js"
+    },
+    "./lib/is-absolute-url": {
+      "types": "./dist/lib/is-absolute-url.d.ts",
+      "import": "./dist/lib/is-absolute-url.js"
+    },
+    "./lib/merge-refs": {
+      "types": "./dist/lib/merge-refs.d.ts",
+      "import": "./dist/lib/merge-refs.js"
+    },
+    "./lib/newsletter-route": {
+      "types": "./dist/lib/newsletter-route.d.ts",
+      "import": "./dist/lib/newsletter-route.js"
+    },
+    "./lib/newsletter-subscription": {
+      "types": "./dist/lib/newsletter-subscription.d.ts",
+      "import": "./dist/lib/newsletter-subscription.js"
+    },
+    "./lib/og-fonts": {
+      "types": "./dist/lib/og-fonts.d.ts",
+      "import": "./dist/lib/og-fonts.js"
+    },
+    "./lib/page-content": {
+      "types": "./dist/lib/page-content.d.ts",
+      "import": "./dist/lib/page-content.js"
+    },
+    "./lib/posthog-config": {
+      "types": "./dist/lib/posthog-config.d.ts",
+      "import": "./dist/lib/posthog-config.js"
+    },
+    "./lib/rss": {
+      "types": "./dist/lib/rss.d.ts",
+      "import": "./dist/lib/rss.js"
+    },
+    "./lib/source.browser": {
+      "types": "./dist/lib/source.browser.d.ts",
+      "import": "./dist/lib/source.browser.js"
+    },
+    "./lib/source": {
+      "types": "./dist/lib/source.d.ts",
+      "import": "./dist/lib/source.js"
+    },
+    "./lib/unified-search": {
+      "types": "./dist/lib/unified-search.d.ts",
+      "import": "./dist/lib/unified-search.js"
+    },
+    "./lib/utm": {
+      "types": "./dist/lib/utm.d.ts",
+      "import": "./dist/lib/utm.js"
+    },
+    "./lib/version": {
+      "types": "./dist/lib/version.d.ts",
+      "import": "./dist/lib/version.js"
+    },
+    "./mdx/box-drawing": {
+      "types": "./dist/mdx/box-drawing.d.ts",
+      "import": "./dist/mdx/box-drawing.js"
+    },
+    "./mdx/rehype-code-options": {
+      "types": "./dist/mdx/rehype-code-options.d.ts",
+      "import": "./dist/mdx/rehype-code-options.js"
+    },
+    "./mdx/shiki-token-classes": {
+      "types": "./dist/mdx/shiki-token-classes.d.ts",
+      "import": "./dist/mdx/shiki-token-classes.js"
+    },
+    "./data/extensions/README": "./dist/data/extensions/README.md",
+    "./data/extensions/community": "./dist/data/extensions/community.json",
+    "./data/extensions/official": "./dist/data/extensions/official.json",
+    "./styles": "./dist/styles/globals.css",
+    "./search.css": "./dist/styles/search.css",
+    "./eclipse.css": "./dist/styles/eclipse.css",
+    "./brand-texture.css": "./dist/styles/brand-texture.css",
+    "./assets/*": "./dist/assets/*",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "check": "oxfmt . --write && oxlint . --fix && pnpm run test",
     "test": "node --import tsx --test \"src/**/*.test.ts\" \"src/**/*.test.tsx\"",
     "generate:shiki-tokens": "tsx scripts/generate-shiki-token-css.ts",
-    "types:check": "tsc --noEmit"
+    "types:check": "tsc --noEmit",
+    "build": "node scripts/prepare-dist-build.mjs --build",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
@@ -44,6 +319,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^22.15.30",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "next": "16.3.4",
@@ -51,28 +327,18 @@
     "oxlint": "^1.81.0",
     "shiki": "^4.4.3",
     "tailwindcss": "^4.3.3",
+    "tsdown": "0.23.8",
     "tsx": "^4.23.13",
-    "typescript": "^7.0.2",
-    "@types/node": "^22.15.30"
+    "typescript": "^6.0.0"
   },
   "peerDependencies": {
     "next": "^16.3.4",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "shiki": "^4.4.3"
   },
-  "packageManager": "pnpm@12.3.4",
   "engines": {
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   },
-  "files": [
-    "src",
-    "postcss.config.mjs",
-    "README.md"
-  ],
-  "publishConfig": {
-    "access": "public"
-  },
-  "sideEffects": [
-    "**/*.css"
-  ]
+  "packageManager": "pnpm@12.3.4"
 }

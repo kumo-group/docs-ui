@@ -41,7 +41,7 @@ test("keeps attribution through an untagged page transition", () => {
 });
 
 test("adds immutable first touch and rolling last touch to Console links", () => {
-  const url = new URL("https://console.prisma.io/sign-up?utm_source=website&utm_medium=pricing");
+  const url = new URL("https://console.kumose.cc/sign-up?utm_source=website&utm_medium=pricing");
 
   syncUtmAttribution(
     url,
@@ -68,7 +68,7 @@ test("adds immutable first touch and rolling last touch to Console links", () =>
 });
 
 test("leaves ordinary internal links unchanged, including authored queries and anchors", () => {
-  const url = new URL("https://www.prisma.io/docs/composer?tab=npm&utm_campaign=authored#start");
+  const url = new URL("https://www.kumose.cc/docs/composer?tab=npm&utm_campaign=authored#start");
   const original = url.toString();
 
   syncUtmAttribution(url, {
@@ -120,7 +120,7 @@ test("expires stored campaigns without refreshing or dating legacy attribution",
 });
 
 test("removes stale UTM parameters when forwarding a newer touch", () => {
-  const url = new URL("https://console.prisma.io/login?utm_source=website&utm_campaign=login");
+  const url = new URL("https://console.kumose.cc/login?utm_source=website&utm_campaign=login");
 
   syncUtmParams(url, { utm_source: "rebrand-test" });
 
@@ -140,10 +140,10 @@ test("captures the ChatGPT ads click id like other ad click ids and forwards it 
     "2026-10-09T10:00:00.000Z",
   );
   assert.ok(attribution);
-  const internal = new URL("https://www.prisma.io/pricing");
+  const internal = new URL("https://www.kumose.cc/pricing");
   syncUtmParams(internal, attribution.last);
   assert.equal(internal.searchParams.get("oppref"), null);
-  const console = new URL("https://console.prisma.io/sign-up");
+  const console = new URL("https://console.kumose.cc/sign-up");
   syncUtmAttribution(console, attribution, { includeFirstTouch: true });
   assert.equal(console.searchParams.get("oppref"), "chatgpt-click");
   assert.equal(console.searchParams.get("first_oppref"), "chatgpt-click");

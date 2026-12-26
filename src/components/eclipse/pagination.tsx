@@ -1,7 +1,5 @@
 "use client";
 
-// From the live Eclipse registry (https://eclipse.prisma.io/docs/components/pagination).
-// It needs the token values in styles/eclipse.css: put it inside `.eclipse`.
 import * as React from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";

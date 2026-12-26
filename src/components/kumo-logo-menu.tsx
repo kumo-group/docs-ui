@@ -5,7 +5,7 @@ import { Menu } from "@base-ui/react/menu";
 // through tsx, which compiles files outside apps/docs with the classic JSX
 // transform, and that needs `React` in scope.
 import * as React from "react";
-import { trackCTA, type SiteSection } from "@prisma-docs/ui/lib/analytics";
+import { trackCTA, type SiteSection } from "@kumo-group/docs-ui/lib/analytics";
 // Copies of the brand kit's files (apps/site/public/brand-kit), bundled here
 // so the menu works in every zone, preview deployment, and local dev server
 // without depending on the site app serving /brand-kit.
@@ -80,13 +80,13 @@ async function copyLogo({ svg, png }: CopyTile) {
  *
  * `section` is the zone rendering the menu, sent with its click events like
  * the other navbar CTAs. `siteUrl` is where the site zone lives: "" on the site
- * itself, so its links stay relative. Docs uses the default, the prisma.io
+ * itself, so its links stay relative. Docs uses the default, the kumose.cc
  * origin; the blog passes its configured one (apps/blog/src/lib/site-url.ts).
  */
 export function KumoLogoMenu({
   children,
   section,
-  siteUrl = "https://www.prisma.io",
+  siteUrl = "https://kumose.cc",
 }: {
   children: React.ReactNode;
   section: SiteSection;
@@ -105,7 +105,7 @@ export function KumoLogoMenu({
   // reopened doesn't report into (or close) the new one.
   const openCount = React.useRef(0);
   const brandKitUrl = `${siteUrl}/brand-kit`;
-  const zipUrl = `${brandKitUrl}/prisma-brand-kit.zip`;
+  const zipUrl = `${brandKitUrl}/kumo-brand-kit.zip`;
 
   function onOpenChange(next: boolean, details?: Menu.Root.ChangeEventDetails) {
     setOpen(next);

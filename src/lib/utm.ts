@@ -1,5 +1,4 @@
-export const CONSOLE_HOST = "console.prisma.io";
-export const UTM_ATTRIBUTION_STORAGE_KEY = "prisma_utm_attribution";
+export const UTM_ATTRIBUTION_STORAGE_KEY = "kumo_utm_attribution";
 const ATTRIBUTION_MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000;
 
 export type UtmParams = Record<string, string>;

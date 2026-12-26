@@ -1,8 +1,8 @@
 /**
- * The prisma.io footer's links, shared by the marketing site
+ * The Kumo footer's links, shared by the marketing site
  * (apps/site/src/components/footer.tsx, via siteConfig) and the blog
  * (apps/blog/src/components/chrome/Footer.tsx), so the two footers can't
- * drift apart again. Hrefs are root-relative on prisma.io; both apps are
+ * drift apart again. Hrefs are root-relative on Kumo; both apps are
  * zones of the same domain, so "/postgres" lands on the site from either.
  *
  * The older `./footer` data (columns with a Legal dropdown, Discord and
@@ -36,7 +36,7 @@ export const SITE_FOOTER_LINKS = {
     { label: "Apps", href: "/apps" },
     { label: "Compare", href: "/compare" },
     { label: "Extensions", href: "/extensions" },
-    { label: "Data Guide", href: "https://www.prisma.io/dataguide" },
+    { label: "Data Guide", href: "https://kumose.cc" },
     { label: "Support", href: "/support" },
     { label: "Community", href: "/community" },
   ],
@@ -45,9 +45,9 @@ export const SITE_FOOTER_LINKS = {
     { label: "DPA", href: "/legal/dpa" },
     { label: "Security & Compliance", href: "/legal/security-and-compliance" },
     { label: "SLA", href: "/legal/sla" },
-    { label: "Status", href: "https://www.prisma-status.com" },
+    { label: "Status", href: "https://kumose.cc" },
     { label: "Terms of Service", href: "/legal/terms" },
-    { label: "Trust Center", href: "https://trust.prisma.io/" },
+    { label: "Trust Center", href: "https://kumose.cc" },
   ],
 } satisfies Record<string, SiteFooterLink[]>;
 
@@ -60,11 +60,11 @@ export const SITE_FOOTER_COLUMNS = [
 ] as const;
 
 export const SITE_SOCIAL_LINKS = {
-  twitter: "https://twitter.com/prisma",
-  linkedin: "https://linkedin.com/company/prisma-io",
-  github: "https://github.com/prisma",
-  youtube: "https://www.youtube.com/prismadata",
-  bluesky: "https://bsky.app/profile/prisma.io",
+  twitter: "https://kumose.cc",
+  linkedin: "https://kumose.cc",
+  github: "https://kumose.cc",
+  youtube: "https://kumose.cc",
+  bluesky: "https://kumose.cc",
 } as const;
 
 /** The "Social Media" column, in the site footer's order. */
@@ -76,4 +76,4 @@ export const SITE_SOCIALS = [
   { key: "bluesky", label: "Bluesky", href: SITE_SOCIAL_LINKS.bluesky },
 ] as const;
 
-export const SITE_CONTACT_EMAIL = "hello@prisma.io";
+export const SITE_CONTACT_EMAIL = "hello@kumose.cc";

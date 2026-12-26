@@ -35,7 +35,7 @@ export function UnifiedSearchTrigger() {
     <button
       type="button"
       onClick={() => setOpenSearch(true)}
-      className="prisma-search-trigger"
+      className="kumo-search-trigger"
       aria-label="Search Kumo"
       title="Search Kumo (⌘K / Ctrl+K)"
     >

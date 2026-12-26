@@ -5,7 +5,7 @@ import {
   NEWSLETTER_SOURCE_ATTRIBUTE,
   NEWSLETTER_WELCOME_TEMPLATE_ID,
   NEWSLETTER_UNSUBSCRIBE_TOKEN_ATTRIBUTE,
-  PRISMA_NEWSLETTER_LIST_ID,
+  KUMO_NEWSLETTER_LIST_ID,
   NewsletterServiceError,
   isValidNewsletterEmail,
   subscribeToKumoNewsletter,
@@ -84,14 +84,14 @@ describe("subscribeToKumoNewsletter", () => {
       /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/,
     );
     assert.equal(contactBody.emailBlacklisted, false);
-    assert.deepEqual(contactBody.listIds, [PRISMA_NEWSLETTER_LIST_ID]);
+    assert.deepEqual(contactBody.listIds, [KUMO_NEWSLETTER_LIST_ID]);
 
     const emailBody = JSON.parse(String(calls[2]?.init?.body));
     assert.equal(emailBody.templateId, NEWSLETTER_WELCOME_TEMPLATE_ID);
     assert.deepEqual(emailBody.to, [{ email: "dev@example.com" }]);
     assert.equal(
       emailBody.params.unsubscribeUrl,
-      `https://www.prisma.io/api/newsletter/unsubscribe?token=${contactBody.attributes[NEWSLETTER_UNSUBSCRIBE_TOKEN_ATTRIBUTE]}`,
+      `https://kumose.cc/api/newsletter/unsubscribe?token=${contactBody.attributes[NEWSLETTER_UNSUBSCRIBE_TOKEN_ATTRIBUTE]}`,
     );
     assert.match(
       emailBody.headers["Idempotency-Key"],
@@ -175,13 +175,13 @@ describe("subscribeToKumoNewsletter", () => {
     assert.equal(contactBody.attributes.SOURCE, "console-signup");
     assert.equal(
       emailBody.params.unsubscribeUrl,
-      `https://www.prisma.io/api/newsletter/unsubscribe?token=${token}`,
+      `https://kumose.cc/api/newsletter/unsubscribe?token=${token}`,
     );
   });
 
   it("does not send a welcome when the contact is already subscribed", async () => {
     const { calls, fetcher } = createFetch([
-      jsonResponse({ emailBlacklisted: false, listIds: [PRISMA_NEWSLETTER_LIST_ID] }),
+      jsonResponse({ emailBlacklisted: false, listIds: [KUMO_NEWSLETTER_LIST_ID] }),
     ]);
 
     const result = await subscribeToKumoNewsletter({
@@ -197,7 +197,7 @@ describe("subscribeToKumoNewsletter", () => {
 
   it("resubscribes a blacklisted contact before sending the welcome", async () => {
     const { calls, fetcher } = createFetch([
-      jsonResponse({ emailBlacklisted: true, listIds: [PRISMA_NEWSLETTER_LIST_ID] }),
+      jsonResponse({ emailBlacklisted: true, listIds: [KUMO_NEWSLETTER_LIST_ID] }),
       jsonResponse({}, 204),
       jsonResponse({ messageId: "welcome-2" }, 201),
     ]);
@@ -372,7 +372,7 @@ describe("unsubscribeFromKumoNewsletter", () => {
         contacts: [
           {
             email: "dev@example.com",
-            listIds: [PRISMA_NEWSLETTER_LIST_ID, 99],
+            listIds: [KUMO_NEWSLETTER_LIST_ID, 99],
           },
         ],
       }),
@@ -389,7 +389,7 @@ describe("unsubscribeFromKumoNewsletter", () => {
     assert.match(calls[0].input, /filter=equals%28NEWSLETTER_UNSUBSCRIBE_TOKEN%2C%22b{64}%22%29/);
     assert.match(calls[1].input, /contacts\/dev%40example\.com\?identifierType=email_id$/);
     assert.deepEqual(JSON.parse(String(calls[1].init?.body)), {
-      unlinkListIds: [PRISMA_NEWSLETTER_LIST_ID],
+      unlinkListIds: [KUMO_NEWSLETTER_LIST_ID],
     });
   });
 
@@ -412,8 +412,8 @@ describe("unsubscribeFromKumoNewsletter", () => {
     const { calls, fetcher } = createFetch([
       jsonResponse({
         contacts: [
-          { email: "one@example.com", listIds: [PRISMA_NEWSLETTER_LIST_ID] },
-          { email: "two@example.com", listIds: [PRISMA_NEWSLETTER_LIST_ID] },
+          { email: "one@example.com", listIds: [KUMO_NEWSLETTER_LIST_ID] },
+          { email: "two@example.com", listIds: [KUMO_NEWSLETTER_LIST_ID] },
         ],
       }),
     ]);

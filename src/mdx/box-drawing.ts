@@ -5,7 +5,7 @@ type ElementContent = Element["children"][number];
 
 /**
  * Box-drawing characters and the CLI's symbols in code blocks (file trees,
- * `prisma migration graph` and other CLI output) as cells one character wide.
+ * `kumo migration graph` and other CLI output) as cells one character wide.
  *
  * The code font has none of the box-drawing characters and draws some of the
  * symbols at another width, so the browser's fallback fonts push the columns
@@ -69,7 +69,7 @@ function visit(node: Element) {
 
 export function transformerBoxDrawing(): ShikiTransformer {
   return {
-    name: "prisma:box-drawing",
+    name: "kumo:box-drawing",
     enforce: "post",
     code(node) {
       visit(node);

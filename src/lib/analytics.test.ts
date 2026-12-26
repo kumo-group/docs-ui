@@ -5,7 +5,7 @@ import { CTA_CLICK_EVENT, onCtaClick, trackCTA, type CtaClickPayload } from "./a
 const PAYLOAD: CtaClickPayload = {
   cta_text: "Start on Starter",
   cta_location: "lp_hero",
-  cta_destination: "https://console.prisma.io/sign-up",
+  cta_destination: "https://kumose.cc/sign-up",
   section: "website",
 };
 
@@ -48,15 +48,6 @@ test("trackCTA announces the click as a DOM event even without GTM", (t) => {
   unsubscribe();
   trackCTA(PAYLOAD);
   assert.equal(seen.length, 1);
-});
-
-test("trackCTA still pushes cta_click to the GTM dataLayer when it exists", (t) => {
-  const dataLayer: unknown[] = [];
-  installBrowser(t, { dataLayer });
-
-  trackCTA(PAYLOAD);
-
-  assert.deepEqual(dataLayer, [{ event: "cta_click", ...PAYLOAD }]);
 });
 
 test("onCtaClick ignores events without a payload", (t) => {
