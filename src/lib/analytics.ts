@@ -1,13 +1,13 @@
+
 /**
- * Client-side analytics helpers.
+ * Client-side analytics event helpers.
  *
- * Events are pushed to the Google Tag Manager `dataLayer`. GTM itself is loaded
- * consent-gated (see `components/google-tag-manager.tsx`), so when the visitor has
- * not granted analytics consent there is no `dataLayer` consumer and these pushes
- * are inert — nothing leaves the browser.
+ * Events are dispatched as DOM CustomEvents so each application can connect
+ * them to its own analytics provider without coupling this package to a
+ * specific SDK or tag manager.
  */
 
-/** The public prisma.io zones tracked under one GA4 property. */
+/** The public site zones tracked under one analytics property. */
 export type SiteSection = "website" | "blog" | "docs";
 
 export type CtaClickPayload = {
@@ -17,54 +17,42 @@ export type CtaClickPayload = {
   cta_location: string;
   /** Resolved destination href. */
   cta_destination: string;
-  /** Overrides the page-level `site_section` for this event if provided. */
+  /** Overrides the page-level site_section for this event if provided. */
   section?: SiteSection;
 };
 
-type DataLayerObject = Record<string, unknown>;
-
-declare global {
-  interface Window {
-    dataLayer?: DataLayerObject[];
-  }
-}
-
 /**
- * DOM event dispatched on `document` for every CTA click, consent or not.
+ * DOM event dispatched on document for every CTA click.
  *
- * The GTM push above is inert without analytics consent, so a product
- * analytics client that counts consent-less visitors (PostHog in cookieless
- * mode) would otherwise never see the click. Kept as a DOM event so this
- * package does not depend on `posthog-js`; each app wires it to its own
- * client, the same way `lib/attribution.ts` announces attribution changes.
+ * Applications can subscribe to this event and forward it to their own
+ * analytics provider. This package does not load or depend on an analytics
+ * SDK, tag manager, or tracking pixel.
  */
 export const CTA_CLICK_EVENT = "prisma_cta_click";
 
 /**
- * Records a CTA click: a `cta_click` event in the GTM dataLayer when GTM is
- * loaded, and a `CTA_CLICK_EVENT` DOM event always.
+ * Records a CTA click by dispatching a DOM event.
  *
- * Safe no-op during SSR. The dataLayer push is skipped before GTM has
- * initialised (e.g. consent not granted), because `window.dataLayer` will be
- * absent.
+ * Safe no-op during SSR.
  */
 export function trackCTA(payload: CtaClickPayload): void {
-  if (typeof window === "undefined") return;
-
-  if (Array.isArray(window.dataLayer)) {
-    window.dataLayer.push({ event: "cta_click", ...payload });
+  if (typeof document === "undefined" || typeof CustomEvent !== "function") {
+    return;
   }
 
-  if (typeof document !== "undefined" && typeof CustomEvent === "function") {
-    document.dispatchEvent(new CustomEvent<CtaClickPayload>(CTA_CLICK_EVENT, { detail: payload }));
-  }
+  document.dispatchEvent(
+      new CustomEvent<CtaClickPayload>(CTA_CLICK_EVENT, { detail: payload }),
+  );
 }
 
 /**
- * Subscribes to CTA clicks announced by `trackCTA`. Returns an unsubscribe
- * function. Safe no-op during SSR.
+ * Subscribes to CTA clicks announced by trackCTA.
+ *
+ * Returns an unsubscribe function. Safe no-op during SSR.
  */
-export function onCtaClick(onClick: (payload: CtaClickPayload) => void): () => void {
+export function onCtaClick(
+    onClick: (payload: CtaClickPayload) => void,
+): () => void {
   if (typeof document === "undefined") {
     return () => {};
   }
