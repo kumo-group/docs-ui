@@ -52,12 +52,12 @@ Shared functionality for Kumo web applications:
 
 The package provides several independently importable stylesheets:
 
-| Import | Purpose |
-| --- | --- |
-| `@kumo-group/docs-ui/styles` | Main styles, theme tokens, code highlighting, and documentation utilities |
-| `@kumo-group/docs-ui/search.css` | Unified search styling |
-| `@kumo-group/docs-ui/eclipse.css` | Eclipse-related component styling |
-| `@kumo-group/docs-ui/brand-texture.css` | Brand texture utilities |
+| Import                                  | Purpose                                                                   |
+| --------------------------------------- | ------------------------------------------------------------------------- |
+| `@kumo-group/docs-ui/styles`            | Main styles, theme tokens, code highlighting, and documentation utilities |
+| `@kumo-group/docs-ui/search.css`        | Unified search styling                                                    |
+| `@kumo-group/docs-ui/eclipse.css`       | Eclipse-related component styling                                         |
+| `@kumo-group/docs-ui/brand-texture.css` | Brand texture utilities                                                   |
 
 ## Installation
 
@@ -140,19 +140,19 @@ import { useScrollThreshold } from "@kumo-group/docs-ui/hooks/use-scroll-thresho
 
 The package uses subpath exports rather than a single root entry point.
 
-| Subpath | Source |
-| --- | --- |
-| `postcss.config` | `postcss.config.mjs` |
-| `lib/*` | `src/lib/*` |
-| `mdx/*` | `src/mdx/*` |
-| `hooks/*` | `src/hooks/*` |
-| `components/*` | `src/components/*` |
-| `data/*` | `src/data/*` |
-| `styles` | `src/styles/globals.css` |
-| `search.css` | `src/styles/search.css` |
-| `eclipse.css` | `src/styles/eclipse.css` |
+| Subpath             | Source                         |
+| ------------------- | ------------------------------ |
+| `postcss.config`    | `postcss.config.mjs`           |
+| `lib/*`             | `src/lib/*`                    |
+| `mdx/*`             | `src/mdx/*`                    |
+| `hooks/*`           | `src/hooks/*`                  |
+| `components/*`      | `src/components/*`             |
+| `data/*`            | `src/data/*`                   |
+| `styles`            | `src/styles/globals.css`       |
+| `search.css`        | `src/styles/search.css`        |
+| `eclipse.css`       | `src/styles/eclipse.css`       |
 | `brand-texture.css` | `src/styles/brand-texture.css` |
-| `assets/*` | `src/assets/*` |
+| `assets/*`          | `src/assets/*`                 |
 
 Import components and utilities directly from their corresponding subpaths.
 

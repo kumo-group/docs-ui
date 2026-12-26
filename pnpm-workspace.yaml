@@ -1,4 +1,4 @@
 allowBuilds:
   esbuild: false
 minimumReleaseAgeExclude:
-  - '@kumo-group/eclipse@0.0.7'
+  - "@kumo-group/eclipse@0.0.7"

@@ -1,4 +1,3 @@
-
 /**
  * Client-side analytics event helpers.
  *
@@ -40,9 +39,7 @@ export function trackCTA(payload: CtaClickPayload): void {
     return;
   }
 
-  document.dispatchEvent(
-      new CustomEvent<CtaClickPayload>(CTA_CLICK_EVENT, { detail: payload }),
-  );
+  document.dispatchEvent(new CustomEvent<CtaClickPayload>(CTA_CLICK_EVENT, { detail: payload }));
 }
 
 /**
@@ -50,9 +47,7 @@ export function trackCTA(payload: CtaClickPayload): void {
  *
  * Returns an unsubscribe function. Safe no-op during SSR.
  */
-export function onCtaClick(
-    onClick: (payload: CtaClickPayload) => void,
-): () => void {
+export function onCtaClick(onClick: (payload: CtaClickPayload) => void): () => void {
   if (typeof document === "undefined") {
     return () => {};
   }

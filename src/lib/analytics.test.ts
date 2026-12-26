@@ -50,7 +50,6 @@ test("trackCTA announces the click as a DOM event even without GTM", (t) => {
   assert.equal(seen.length, 1);
 });
 
-
 test("onCtaClick ignores events without a payload", (t) => {
   const { document } = installBrowser(t);
   const seen: CtaClickPayload[] = [];

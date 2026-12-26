@@ -115,7 +115,8 @@ export function normalizeReferrer(
       .toLowerCase()
       .replace(/\.$/, ``)
       .replace(/^www\./, ``);
-    if (isInternalAcquisitionHost(host, options.internalDomains)) return { kind: `unknown`, unknownReason: `internal_only` };
+    if (isInternalAcquisitionHost(host, options.internalDomains))
+      return { kind: `unknown`, unknownReason: `internal_only` };
     if (
       host === `accounts.google.com` ||
       (host === `github.com` && /^\/login(?:\/|$)/.test(url.pathname))
@@ -269,9 +270,11 @@ export function acquisitionCookieHeader(
   const cookieName = options.cookieName ?? ACQUISITION_COOKIE_NAME;
   const requestedDomain = options.cookieDomain?.toLowerCase().replace(/^\./, ``);
   const normalizedHostname = hostname.toLowerCase();
-  const domain = requestedDomain &&
+  const domain =
+    requestedDomain &&
     (normalizedHostname === requestedDomain || normalizedHostname.endsWith(`.${requestedDomain}`))
-    ? `; Domain=${requestedDomain}; Secure` : ``;
+      ? `; Domain=${requestedDomain}; Secure`
+      : ``;
   return `${cookieName}=${value}; Path=/; SameSite=Lax; Max-Age=${valid ? Math.max(0, Math.floor((Date.parse(valid.expiresAt) - now) / 1000)) : 0}${domain}`;
 }
 

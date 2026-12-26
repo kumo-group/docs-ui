@@ -36,9 +36,7 @@ function isTest(file) {
 }
 
 function isCode(file) {
-  return /\.(ts|tsx)$/.test(file) &&
-      !file.endsWith(".d.ts") &&
-      !isTest(file);
+  return /\.(ts|tsx)$/.test(file) && !file.endsWith(".d.ts") && !isTest(file);
 }
 
 function toJsPath(file) {
@@ -72,29 +70,23 @@ function copyStaticFiles(sourceFiles) {
   log("Copying static files into dist");
 
   // 图片及其他静态资源：原样保留目录结构。
-  copyTree(
-      path.join(src, "assets"),
-      path.join(dist, "assets"),
-  );
+  copyTree(path.join(src, "assets"), path.join(dist, "assets"));
 
   // CSS：独立发布，不进入 JS bundle。
-  copyTree(
-      path.join(src, "styles"),
-      path.join(dist, "styles"),
-  );
+  copyTree(path.join(src, "styles"), path.join(dist, "styles"));
 
   // MDX 非代码静态资源。
   copyTree(
-      path.join(src, "mdx"),
-      path.join(dist, "mdx"),
-      (file) => !/\.(ts|tsx)$/.test(file) && !isTest(file),
+    path.join(src, "mdx"),
+    path.join(dist, "mdx"),
+    (file) => !/\.(ts|tsx)$/.test(file) && !isTest(file),
   );
 
   // JSON、README 等数据文件。
   copyTree(
-      path.join(src, "data"),
-      path.join(dist, "data"),
-      (file) => !/\.(ts|tsx)$/.test(file) && !isTest(file),
+    path.join(src, "data"),
+    path.join(dist, "data"),
+    (file) => !/\.(ts|tsx)$/.test(file) && !isTest(file),
   );
 
   // 源码中的独立类型声明文件。
@@ -113,8 +105,8 @@ function copyStaticFiles(sourceFiles) {
     let css = fs.readFileSync(globalsPath, "utf8");
 
     css = css.replace(
-        /@source\s+["']\.\.\/components\/\*\*\/\*\.\{ts,tsx\}["'];?/,
-        '@source "../components/**/*.{js,jsx}";',
+      /@source\s+["']\.\.\/components\/\*\*\/\*\.\{ts,tsx\}["'];?/,
+      '@source "../components/**/*.{js,jsx}";',
     );
 
     replaceFile(globalsPath, css);
@@ -135,14 +127,10 @@ function verifyDist() {
     "data/extensions/official.json",
   ];
 
-  const missing = requiredFiles.filter(
-      (file) => !fs.existsSync(path.join(dist, file)),
-  );
+  const missing = requiredFiles.filter((file) => !fs.existsSync(path.join(dist, file)));
 
   if (missing.length > 0) {
-    throw new Error(
-        `dist 缺少必要的发布文件：\n${missing.map((f) => `  - ${f}`).join("\n")}`,
-    );
+    throw new Error(`dist 缺少必要的发布文件：\n${missing.map((f) => `  - ${f}`).join("\n")}`);
   }
 
   const assetFiles = walk(path.join(dist, "assets"));

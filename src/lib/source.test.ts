@@ -52,7 +52,12 @@ for (const { name, input, expected } of fixture.classify) {
 
 for (const { name, query, referrer, expected } of fixture.params) {
   test(`sourceFromParams: ${name}`, () => {
-    assert.deepEqual(sourceFromParams(new URLSearchParams(query), referrer, { internalDomains: fixtureInternalDomains }), expected);
+    assert.deepEqual(
+      sourceFromParams(new URLSearchParams(query), referrer, {
+        internalDomains: fixtureInternalDomains,
+      }),
+      expected,
+    );
   });
 }
 

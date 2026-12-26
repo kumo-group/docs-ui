@@ -50,7 +50,12 @@ export function captureBrowserAcquisition(
     const snapshot = analyticsConsent
       ? mergeAcquisition(
           readAcquisitionCookie(document.cookie, Date.now(), options),
-          observeAcquisition({ ...entry, surface, captureMethod: `browser`, internalDomains: options.internalDomains }),
+          observeAcquisition({
+            ...entry,
+            surface,
+            captureMethod: `browser`,
+            internalDomains: options.internalDomains,
+          }),
         )
       : acquisitionAtSignup(undefined, false, surface);
     const cookie = acquisitionCookieHeader(

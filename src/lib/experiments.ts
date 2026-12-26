@@ -34,9 +34,7 @@ function readStoredExperiments(): StoredExperiments {
   try {
     const currentValue = window.localStorage.getItem(EXPERIMENT_STORAGE_KEY);
     const legacyValue =
-      currentValue === null
-        ? window.localStorage.getItem(LEGACY_EXPERIMENT_STORAGE_KEY)
-        : null;
+      currentValue === null ? window.localStorage.getItem(LEGACY_EXPERIMENT_STORAGE_KEY) : null;
     const rawValue = currentValue ?? legacyValue ?? "{}";
     const parsed: unknown = JSON.parse(rawValue);
 

@@ -134,7 +134,9 @@ function campaignSignals(params: URLSearchParams) {
  * recorded yet, so an old tab never replays its campaign over a newer touch
  * from another tab. Returns the stored first and last source.
  */
-export function captureSourceTouch(options: { internalDomains?: readonly string[] } = {}): SourceTouches | undefined {
+export function captureSourceTouch(
+  options: { internalDomains?: readonly string[] } = {},
+): SourceTouches | undefined {
   if (typeof window === "undefined") return undefined;
   const params = new URLSearchParams(window.location.search);
   if (sessionRecord && !isFresh(sessionRecord.firstSeenAt)) sessionRecord = undefined;

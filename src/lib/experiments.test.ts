@@ -49,12 +49,9 @@ test("migrates legacy Kumo experiment storage to the Kumo key", (t) => {
     "homepage-hero": "control",
   });
 
-  assert.deepEqual(
-    JSON.parse(storage.get(EXPERIMENT_STORAGE_KEY) ?? "{}"),
-    {
-      "homepage-hero": { variant: "control", seenAt },
-    },
-  );
+  assert.deepEqual(JSON.parse(storage.get(EXPERIMENT_STORAGE_KEY) ?? "{}"), {
+    "homepage-hero": { variant: "control", seenAt },
+  });
 
   // Keep the legacy value during the compatibility period.
   assert.equal(storage.has(legacyKey), true);

@@ -210,15 +210,20 @@ function referrerHost(referrer: string): { host: string; app: boolean; path: str
  * The source a referrer host names, or `undefined` when it names none: no
  * referrer, an invalid one, one of our own domains, or a sign-in page.
  */
-function classifyReferrer(referrer: string | null | undefined, internalDomains: readonly string[] = []): Source | undefined {
+function classifyReferrer(
+  referrer: string | null | undefined,
+  internalDomains: readonly string[] = [],
+): Source | undefined {
   const parsed = referrerHost(referrer ?? "");
   if (!parsed) return undefined;
   const { host, app, path } = parsed;
   if (app) return lookup(APP_REFERRERS, host) ?? "other";
-  if (internalDomains.some((value) => {
-    const domain = value.toLowerCase().replace(/^\./, "").replace(/\.$/, "");
-    return Boolean(domain) && (host === domain || host.endsWith(`.${domain}`));
-  })) {
+  if (
+    internalDomains.some((value) => {
+      const domain = value.toLowerCase().replace(/^\./, "").replace(/\.$/, "");
+      return Boolean(domain) && (host === domain || host.endsWith(`.${domain}`));
+    })
+  ) {
     return undefined;
   }
   // A sign-in page sent the visitor back, not a link. The path is only read
@@ -253,7 +258,10 @@ export function classifySource(signals: SourceSignals): Source {
     signals.utmMedium?.trim().toLowerCase() ?? "",
   );
   return (
-    utm ?? classifyClickIds(signals.clickIds) ?? classifyReferrer(signals.referrer, signals.internalDomains) ?? "direct"
+    utm ??
+    classifyClickIds(signals.clickIds) ??
+    classifyReferrer(signals.referrer, signals.internalDomains) ??
+    "direct"
   );
 }
 
