@@ -20,3 +20,8 @@ UPDATED src/lib/analytics.ts: prisma_cta_click: 1
 UPDATED src/lib/attribution.ts: prisma_attribution_change: 1
 TOTAL prisma_cta_click -> kumo_cta_click: 1
 TOTAL prisma_attribution_change -> kumo_attribution_change: 1
+
+===== UTM branding cleanup: 2026-12-26T12:02:44.984911+08:00 =====
+UPDATED src/lib/utm.ts
+REMOVED CONSOLE_HOST declaration
+RENAMED prisma_utm_attribution -> kumo_utm_attribution
