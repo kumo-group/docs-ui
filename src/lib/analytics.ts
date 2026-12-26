@@ -28,7 +28,7 @@ export type CtaClickPayload = {
  * analytics provider. This package does not load or depend on an analytics
  * SDK, tag manager, or tracking pixel.
  */
-export const CTA_CLICK_EVENT = "prisma_cta_click";
+export const CTA_CLICK_EVENT = "kumo_cta_click";
 
 /**
  * Records a CTA click by dispatching a DOM event.

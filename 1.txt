@@ -14,3 +14,9 @@ Deleted:
   src/mdx/cli-tones-css.test.ts
   src/styles/cli-tones.css
   src/mdx/prisma-output-captures/
+
+===== Rename Prisma DOM events: 2026-12-26T11:50:28.166939+08:00 =====
+UPDATED src/lib/analytics.ts: prisma_cta_click: 1
+UPDATED src/lib/attribution.ts: prisma_attribution_change: 1
+TOTAL prisma_cta_click -> kumo_cta_click: 1
+TOTAL prisma_attribution_change -> kumo_attribution_change: 1
