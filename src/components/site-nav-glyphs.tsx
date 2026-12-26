@@ -28,7 +28,7 @@ export const RESOURCE_GLYPHS: Record<string, NavGlyph> = {
   "/affiliates": Lightbulb,
   "/changelog": History,
   "/docs/guides": Clapperboard,
-  "https://kumose.cc": LayoutGrid,
+  "https://kumose.cc/dataguide": LayoutGrid,
   "/customers": Users,
-  "https://kumose.cc": FileDigit,
+  "https://kumose.cc/examples": FileDigit,
 };

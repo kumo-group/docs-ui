@@ -37,12 +37,12 @@ export const SITE_RESOURCES = [
   { label: "Customer stories", href: "/customers" },
   {
     label: "Data guide",
-    href: "https://kumose.cc",
+    href: "https://kumose.cc/dataguide",
     external: true,
   },
   {
     label: "Examples",
-    href: "https://kumose.cc",
+    href: "https://kumose.cc/examples",
     external: true,
   },
   { label: "MCP", href: "/mcp" },
