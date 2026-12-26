@@ -67,18 +67,6 @@
       "types": "./dist/components/forma-product-icons.d.ts",
       "import": "./dist/components/forma-product-icons.js"
     },
-    "./components/freebuff-pixel": {
-      "types": "./dist/components/freebuff-pixel.d.ts",
-      "import": "./dist/components/freebuff-pixel.js"
-    },
-    "./components/google-preferred-source": {
-      "types": "./dist/components/google-preferred-source.d.ts",
-      "import": "./dist/components/google-preferred-source.js"
-    },
-    "./components/google-tag-manager": {
-      "types": "./dist/components/google-tag-manager.d.ts",
-      "import": "./dist/components/google-tag-manager.js"
-    },
     "./components/json-ld": {
       "types": "./dist/components/json-ld.d.ts",
       "import": "./dist/components/json-ld.js"
@@ -95,10 +83,6 @@
       "types": "./dist/components/og-image.d.ts",
       "import": "./dist/components/og-image.js"
     },
-    "./components/openai-pixel": {
-      "types": "./dist/components/openai-pixel.d.ts",
-      "import": "./dist/components/openai-pixel.js"
-    },
     "./components/pdp-status": {
       "types": "./dist/components/pdp-status.d.ts",
       "import": "./dist/components/pdp-status.js"
@@ -114,10 +98,6 @@
     "./components/prisma-logo-menu": {
       "types": "./dist/components/prisma-logo-menu.d.ts",
       "import": "./dist/components/prisma-logo-menu.js"
-    },
-    "./components/promptwatch-script": {
-      "types": "./dist/components/promptwatch-script.d.ts",
-      "import": "./dist/components/promptwatch-script.js"
     },
     "./components/quote": {
       "types": "./dist/components/quote.d.ts",
@@ -139,10 +119,6 @@
       "types": "./dist/components/theme-toggle.d.ts",
       "import": "./dist/components/theme-toggle.js"
     },
-    "./components/tolt-script": {
-      "types": "./dist/components/tolt-script.d.ts",
-      "import": "./dist/components/tolt-script.js"
-    },
     "./components/tooltip-info": {
       "types": "./dist/components/tooltip-info.d.ts",
       "import": "./dist/components/tooltip-info.js"
@@ -154,10 +130,6 @@
     "./components/unified-search": {
       "types": "./dist/components/unified-search.d.ts",
       "import": "./dist/components/unified-search.js"
-    },
-    "./components/utm-persistence": {
-      "types": "./dist/components/utm-persistence.d.ts",
-      "import": "./dist/components/utm-persistence.js"
     },
     "./components/youtube-player": {
       "types": "./dist/components/youtube-player.d.ts",
@@ -231,10 +203,6 @@
       "types": "./dist/lib/faq-structured-data.d.ts",
       "import": "./dist/lib/faq-structured-data.js"
     },
-    "./lib/freebuff-pixel": {
-      "types": "./dist/lib/freebuff-pixel.d.ts",
-      "import": "./dist/lib/freebuff-pixel.js"
-    },
     "./lib/html-text": {
       "types": "./dist/lib/html-text.d.ts",
       "import": "./dist/lib/html-text.js"
@@ -259,10 +227,6 @@
       "types": "./dist/lib/og-fonts.d.ts",
       "import": "./dist/lib/og-fonts.js"
     },
-    "./lib/openai-pixel": {
-      "types": "./dist/lib/openai-pixel.d.ts",
-      "import": "./dist/lib/openai-pixel.js"
-    },
     "./lib/page-content": {
       "types": "./dist/lib/page-content.d.ts",
       "import": "./dist/lib/page-content.js"
@@ -270,10 +234,6 @@
     "./lib/posthog-config": {
       "types": "./dist/lib/posthog-config.d.ts",
       "import": "./dist/lib/posthog-config.js"
-    },
-    "./lib/promptwatch": {
-      "types": "./dist/lib/promptwatch.d.ts",
-      "import": "./dist/lib/promptwatch.js"
     },
     "./lib/rss": {
       "types": "./dist/lib/rss.d.ts",
@@ -286,10 +246,6 @@
     "./lib/source": {
       "types": "./dist/lib/source.d.ts",
       "import": "./dist/lib/source.js"
-    },
-    "./lib/tolt": {
-      "types": "./dist/lib/tolt.d.ts",
-      "import": "./dist/lib/tolt.js"
     },
     "./lib/unified-search": {
       "types": "./dist/lib/unified-search.d.ts",
