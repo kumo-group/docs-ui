@@ -1,8 +1,11 @@
-Acquisition/source cleanup 2026-12-26T12:24:25
-Backup: scripts/.backup/acquisition-source-20261226-122425
-UPDATED src/lib/acquisition.ts
-UPDATED src/lib/acquisition.browser.ts
-UPDATED src/lib/acquisition.test.ts
-UPDATED src/lib/source.ts
-UPDATED src/lib/source.browser.ts
-UPDATED src/lib/source.test.ts
+[2026-12-26T05:20:28.160Z] Preparing docs-ui dist build
+[2026-12-26T05:20:28.170Z] Generated tsdown.config.ts with 68 entries
+[2026-12-26T05:20:28.172Z] Generated 77 package exports
+[2026-12-26T05:20:28.172Z] Running tsdown build
+[2026-12-26T05:20:29.324Z] tsdown build completed
+[2026-12-26T05:20:29.325Z] Copying static files into dist
+[2026-12-26T05:20:29.482Z] Adjusted published globals.css @source
+[2026-12-26T05:20:29.482Z] Static files copied
+[2026-12-26T05:20:29.484Z] Verified 7 required static files
+[2026-12-26T05:20:29.484Z] Verified 398 asset files
+[2026-12-26T05:20:29.484Z] Build completed successfully

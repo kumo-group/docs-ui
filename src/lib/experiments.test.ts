@@ -33,6 +33,33 @@ const flagCalled = (flag: string, variant: unknown, hasExperiment?: boolean) => 
   ...(hasExperiment !== undefined && { $feature_flag_has_experiment: hasExperiment }),
 });
 
+test("migrates legacy Prisma experiment storage to the Kumo key", (t) => {
+  const storage = installStorage(t);
+  const seenAt = new Date().toISOString();
+  const legacyKey = "prisma_experiment_variants";
+
+  storage.set(
+    legacyKey,
+    JSON.stringify({
+      "homepage-hero": { variant: "control", seenAt },
+    }),
+  );
+
+  assert.deepEqual(readExperimentVariants(), {
+    "homepage-hero": "control",
+  });
+
+  assert.deepEqual(
+    JSON.parse(storage.get(EXPERIMENT_STORAGE_KEY) ?? "{}"),
+    {
+      "homepage-hero": { variant: "control", seenAt },
+    },
+  );
+
+  // Keep the legacy value during the compatibility period.
+  assert.equal(storage.has(legacyKey), true);
+});
+
 test("records the variant of an experiment flag and keeps the latest per flag", (t) => {
   installStorage(t);
   recordExperimentExposure(flagCalled("homepage-hero", "control", true));

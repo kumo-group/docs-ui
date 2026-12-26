@@ -71,6 +71,10 @@
       "types": "./dist/components/json-ld.d.ts",
       "import": "./dist/components/json-ld.js"
     },
+    "./components/kumo-logo-menu": {
+      "types": "./dist/components/kumo-logo-menu.d.ts",
+      "import": "./dist/components/kumo-logo-menu.js"
+    },
     "./components/logo-parade": {
       "types": "./dist/components/logo-parade.d.ts",
       "import": "./dist/components/logo-parade.js"

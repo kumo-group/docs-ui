@@ -20,6 +20,7 @@ export default defineConfig({
   "./src/components/footer-badges.tsx",
   "./src/components/forma-product-icons.tsx",
   "./src/components/json-ld.tsx",
+  "./src/components/kumo-logo-menu.tsx",
   "./src/components/logo-parade.tsx",
   "./src/components/newsletter.tsx",
   "./src/components/og-image.tsx",
@@ -68,8 +69,6 @@ export default defineConfig({
   "./src/lib/utm.ts",
   "./src/lib/version.ts",
   "./src/mdx/box-drawing.ts",
-  "./src/mdx/prisma-output-colors.ts",
-  "./src/mdx/prisma-output.ts",
   "./src/mdx/rehype-code-options.ts",
   "./src/mdx/shiki-token-classes.ts"
 ],
