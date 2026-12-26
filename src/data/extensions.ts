@@ -1,7 +1,7 @@
 /**
  * Kumo 8 extension directory registry.
  *
- * Two JSON files back the directory at prisma.io/extensions and the catalog
+ * Two JSON files back the Kumo extension directory and the catalog
  * in the docs. `official.json` lists packages maintained by Kumo;
  * `community.json` lists packages maintained by everyone else and is the file
  * the submission form appends to. See ./extensions/README.md for the entry
@@ -30,7 +30,7 @@ export type ExtensionEntry = {
    * official entry; the author sets it for a community entry.
    */
   level: MaturityLevel | null;
-  /** URL segment on prisma.io/extensions/<slug>. Lowercase letters, digits, and dashes. */
+  /** URL segment in the extension directory. Lowercase letters, digits, and dashes. */
   slug: string;
   /** Display name. */
   name: string;
@@ -323,5 +323,5 @@ export function getNpmUrl(entry: ExtensionEntry): string {
 
 /** Absolute URL of the entry's page in the directory. */
 export function getExtensionDirectoryUrl(entry: ExtensionEntry): string {
-  return `https://www.prisma.io/extensions/${entry.slug}`;
+  return `https://kumose.cc/extensions/${entry.slug}`;
 }

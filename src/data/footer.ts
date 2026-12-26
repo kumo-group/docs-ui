@@ -10,7 +10,7 @@
 //     `/oss-friends`), so a link chained twice.
 //
 // Root-relative is safe for every consumer: the footer renders these through
-// plain `<a>` tags, which the browser resolves against www.prisma.io. Do NOT
+// plain `<a>` tags, which the browser resolves against kumose.cc. Do NOT
 // render them through `next/link` inside a basePath app (apps/blog, apps/docs)
 // without adding the basePath yourself — `next/link` would prepend `/blog` or
 // `/docs`.
@@ -58,7 +58,7 @@ const footerItems = [
       {
         _type: "footerLinkType",
         title: "Platform status",
-        url: "https://www.prisma-status.com",
+        url: "https://kumose.cc",
       },
     ],
   },
@@ -95,7 +95,7 @@ const footerItems = [
       {
         _type: "footerLinkType",
         title: "Benchmarks",
-        url: "https://benchmarks.prisma.io/",
+        url: "https://kumose.cc",
       },
     ],
   },
@@ -174,7 +174,7 @@ const footerItems = [
           },
           {
             title: "Security & Compliance",
-            url: "https://trust.prisma.io/",
+            url: "https://kumose.cc",
           },
         ],
       },
@@ -187,25 +187,25 @@ const socialIcons = [
     _type: "iconLink",
     title: "Discord",
     icon: "discord",
-    url: "https://pris.ly/discord",
+    url: "https://kumose.cc",
   },
   {
     _type: "iconLink",
     title: "Twitter",
     icon: "x-twitter",
-    url: "https://pris.ly/x",
+    url: "https://kumose.cc",
   },
   {
     _type: "iconLink",
     title: "YouTube",
     icon: "youtube",
-    url: "https://pris.ly/youtube",
+    url: "https://kumose.cc",
   },
   {
     _type: "iconLink",
     title: "GitHub",
     icon: "github",
-    url: "https://github.com/prisma",
+    url: "https://kumose.cc",
   },
 ];
 

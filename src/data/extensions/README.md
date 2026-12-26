@@ -1,13 +1,12 @@
 # Kumo ORM extension registry
 
 Everything that plugs into Kumo ORM is an extension: database packages, column types and query operations, indexes, and middleware. This folder is the single source of truth for the extension directory at
-[prisma.io/extensions](https://www.prisma.io/extensions) and the catalog table in
-the [Kumo ORM extensions docs](https://www.prisma.io/docs/orm/extensions).
+the extension directory and the catalog table in
+the Kumo ORM extensions docs.
 
 - `official.json`: packages maintained by Kumo.
 - `community.json`: packages maintained by the community. This is the file the
-  submission form at [prisma.io/extensions/submit](https://www.prisma.io/extensions/submit)
-  appends to when it opens a pull request.
+  submission form appends to when it opens a pull request.
 
 Both files are validated when the site or docs build, so a malformed entry fails
 the build instead of shipping. The validation lives in `../extensions.ts`.
@@ -53,7 +52,7 @@ the build instead of shipping. The validation lives in `../extensions.ts`.
 
 ## Submitting an extension
 
-Use the form at [prisma.io/extensions/submit](https://www.prisma.io/extensions/submit).
+Use the extension submission form.
 It validates the entry, checks that the package exists on npm, and opens a pull
 request against this repository that appends the entry to `community.json`.
 
