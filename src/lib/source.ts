@@ -6,10 +6,6 @@
  * anything else, or nowhere (`direct`). It is decided from the campaign tags
  * first and the referrer host second, and only the value from the list is ever
  * stored or forwarded: never a referrer URL, path or query string.
- *
- * The same rules live in the Console (`packages/contracts/control-plane/source.ts`
- * in prisma/pdp-control-plane). Both copies are tested against the same
- * `source.fixture.json`, so a change here needs the same change there.
  */
 
 export const SOURCE_VERSION = 1;

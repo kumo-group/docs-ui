@@ -86,7 +86,7 @@ async function copyLogo({ svg, png }: CopyTile) {
 export function KumoLogoMenu({
   children,
   section,
-  siteUrl = "https://www.prisma.io",
+  siteUrl = "https://kumose.cc",
 }: {
   children: React.ReactNode;
   section: SiteSection;
@@ -105,7 +105,7 @@ export function KumoLogoMenu({
   // reopened doesn't report into (or close) the new one.
   const openCount = React.useRef(0);
   const brandKitUrl = `${siteUrl}/brand-kit`;
-  const zipUrl = `${brandKitUrl}/prisma-brand-kit.zip`;
+  const zipUrl = `${brandKitUrl}/kumo-brand-kit.zip`;
 
   function onOpenChange(next: boolean, details?: Menu.Root.ChangeEventDetails) {
     setOpen(next);
