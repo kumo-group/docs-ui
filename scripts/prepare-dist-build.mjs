@@ -83,7 +83,7 @@ function copyStaticFiles(sourceFiles) {
       path.join(dist, "styles"),
   );
 
-  // MDX 非代码资源，包括 captures。
+  // MDX 非代码静态资源。
   copyTree(
       path.join(src, "mdx"),
       path.join(dist, "mdx"),
@@ -150,17 +150,8 @@ function verifyDist() {
     throw new Error("dist/assets 不存在或为空。");
   }
 
-  const captureFiles = walk(
-      path.join(dist, "mdx", "prisma-output-captures"),
-  );
-
-  if (captureFiles.length === 0) {
-    throw new Error("dist/mdx/prisma-output-captures 不存在或为空。");
-  }
-
   log(`Verified ${requiredFiles.length} required static files`);
   log(`Verified ${assetFiles.length} asset files`);
-  log(`Verified ${captureFiles.length} MDX capture files`);
 }
 
 if (!fs.existsSync(src) || !fs.existsSync(pkgPath)) {
@@ -181,7 +172,7 @@ if (codeFiles.length === 0) {
 }
 
 // TS/TSX 是组件和工具的构建入口。
-// JSON、CSS、图片、MDX captures 等静态文件不作为 JS 构建入口。
+// JSON、CSS、图片等静态文件不作为 JS 构建入口。
 const entries = codeFiles.map((file) => `./src/${file}`);
 
 const config = `import { defineConfig } from "tsdown";
@@ -240,8 +231,6 @@ exportsMap["./search.css"] = "./dist/styles/search.css";
 exportsMap["./eclipse.css"] = "./dist/styles/eclipse.css";
 exportsMap["./brand-texture.css"] = "./dist/styles/brand-texture.css";
 exportsMap["./assets/*"] = "./dist/assets/*";
-exportsMap["./mdx/prisma-output-captures/*"] =
-    "./dist/mdx/prisma-output-captures/*";
 exportsMap["./package.json"] = "./package.json";
 
 pkg.exports = exportsMap;

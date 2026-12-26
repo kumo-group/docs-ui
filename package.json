@@ -263,14 +263,6 @@
       "types": "./dist/mdx/box-drawing.d.ts",
       "import": "./dist/mdx/box-drawing.js"
     },
-    "./mdx/prisma-output-colors": {
-      "types": "./dist/mdx/prisma-output-colors.d.ts",
-      "import": "./dist/mdx/prisma-output-colors.js"
-    },
-    "./mdx/prisma-output": {
-      "types": "./dist/mdx/prisma-output.d.ts",
-      "import": "./dist/mdx/prisma-output.js"
-    },
     "./mdx/rehype-code-options": {
       "types": "./dist/mdx/rehype-code-options.d.ts",
       "import": "./dist/mdx/rehype-code-options.js"
@@ -287,7 +279,6 @@
     "./eclipse.css": "./dist/styles/eclipse.css",
     "./brand-texture.css": "./dist/styles/brand-texture.css",
     "./assets/*": "./dist/assets/*",
-    "./mdx/prisma-output-captures/*": "./dist/mdx/prisma-output-captures/*",
     "./package.json": "./package.json"
   },
   "scripts": {
