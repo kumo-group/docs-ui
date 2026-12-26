@@ -1,14 +1,7 @@
 import { rehypeCodeDefaultOptions, type RehypeCodeOptions } from "fumadocs-core/mdx-plugins";
 import { transformerBoxDrawing } from "@kumo-group/docs-ui/mdx/box-drawing";
 import { transformerShikiTokenClasses } from "@kumo-group/docs-ui/mdx/shiki-token-classes";
-/*
- * The current Kumo mark (apps/docs/public/logo/mark.svg), for code blocks
- * in `prisma` files. fumadocs still ships the retired triangle from Simple
- * Icons for that language. Brand colours are kept: the mark is defined by its
- * three colour bands and collapses to a plain block in one colour. Its
- * clip-path and the two zero-area sliver paths are dropped, so the inline SVG
- * carries no ids that could collide when a page repeats it.
- */
+
 /**
  * `rehypeCodeOptions` for every app whose global CSS imports
  * `@kumo-group/docs-ui/styles` — docs, blog, eclipse and handbook. It is the fumadocs defaults plus `transformerShikiTokenClasses` and

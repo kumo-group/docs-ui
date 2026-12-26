@@ -30,7 +30,7 @@ interface Fixture {
 }
 
 // Preserve the shared fixture's site-specific internal-domain cases.
-const fixtureInternalDomains = ["prisma.io", "prisma-data.net", "prisma.sh", "prismagraphql.com", "prisma.build"];
+const fixtureInternalDomains = ["kumose.cc"];
 
 // The Console runs the same file against its copy of the classifier.
 const fixture = JSON.parse(

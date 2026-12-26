@@ -30,13 +30,13 @@ if (!inspectionFailed && process.argv.includes("--verify")) {
       }),
     );
     const response = await GET(
-      new Request(`https://www.prisma.io/api/search?query=Kumo%20Postgres&tag=${source}`),
+      new Request(`https://www.kumose.cc/api/search?query=Kumo%20Postgres&tag=${source}`),
     );
     assert.equal(response.status, 200);
     const body = await response.json();
     assertSearchScope(body, source);
     assert.ok(
-      body.every((item: { url: string }) => new URL(item.url).origin === "https://www.prisma.io"),
+      body.every((item: { url: string }) => new URL(item.url).origin === "https://www.kumose.cc"),
     );
   }
   console.log("Live Mixedbread-only search and HTTP handler verification passed for all sources.");

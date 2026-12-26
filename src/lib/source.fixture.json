@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "Test vectors for classifySource v1. The same file is used by prisma/web (packages/ui/src/lib/source.fixture.json) and prisma/pdp-control-plane (packages/contracts/control-plane/source.fixture.json). Keep the vectors in both copies the same; each repository formats its own copy.",
+  "about": "Test vectors for classifySource v1. The same file is used by kumo/web (packages/ui/src/lib/source.fixture.json) and kumo/pdp-control-plane (packages/contracts/control-plane/source.fixture.json). Keep the vectors in both copies the same; each repository formats its own copy.",
   "classify": [
     {
       "name": "ChatGPT citation utm",
@@ -82,7 +82,6 @@
       "input": { "utmSource": "docs", "referrer": "https://gemini.google.com/" },
       "expected": "gemini"
     },
-    { "name": "docs-v6 placement", "input": { "utmSource": "docs-v6" }, "expected": "direct" },
     { "name": "website placement", "input": { "utmSource": "website" }, "expected": "direct" },
     { "name": "kapa placement", "input": { "utmSource": "kapa" }, "expected": "direct" },
     {
@@ -287,18 +286,28 @@
       "expected": "other"
     },
     {
-      "name": "prisma.io referrer is internal",
-      "input": { "referrer": "https://www.prisma.io/docs" },
+      "name": "kumose.cc referrer is internal",
+      "input": { "referrer": "https://kumose.cc/" },
       "expected": "direct"
     },
     {
-      "name": "console referrer is internal",
-      "input": { "referrer": "https://console.prisma.io/" },
+      "name": "www kumose referrer is internal",
+      "input": { "referrer": "https://www.kumose.cc/" },
       "expected": "direct"
     },
     {
-      "name": "lookalike prisma host is other",
-      "input": { "referrer": "https://notprisma.io/" },
+      "name": "dev docs referrer is internal",
+      "input": { "referrer": "https://dev.kumose.cc/docs" },
+      "expected": "direct"
+    },
+    {
+      "name": "auth referrer is internal",
+      "input": { "referrer": "https://auth.kumose.cc/" },
+      "expected": "direct"
+    },
+    {
+      "name": "lookalike kumose host is other",
+      "input": { "referrer": "https://notkumose.cc/" },
       "expected": "other"
     },
     {
@@ -344,7 +353,7 @@
     },
     {
       "name": "a GitHub page that is not sign-in is social",
-      "input": { "referrer": "https://github.com/prisma/prisma" },
+      "input": { "referrer": "https://github.com/kumo-group/docs-ui" },
       "expected": "social"
     }
   ],

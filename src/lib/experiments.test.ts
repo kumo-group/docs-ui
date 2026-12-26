@@ -33,10 +33,10 @@ const flagCalled = (flag: string, variant: unknown, hasExperiment?: boolean) => 
   ...(hasExperiment !== undefined && { $feature_flag_has_experiment: hasExperiment }),
 });
 
-test("migrates legacy Prisma experiment storage to the Kumo key", (t) => {
+test("migrates legacy Kumo experiment storage to the Kumo key", (t) => {
   const storage = installStorage(t);
   const seenAt = new Date().toISOString();
-  const legacyKey = "prisma_experiment_variants";
+  const legacyKey = "kumo_experiment_variants";
 
   storage.set(
     legacyKey,
@@ -141,14 +141,14 @@ test("drops a stored variant of an ended experiment and never records it again",
   recordExperimentExposure(flagCalled("homepage-hero-infra", "control", true));
   assert.deepEqual(readExperimentVariants(), { "postgres-page": "control" });
 
-  const url = new URL("https://console.prisma.io/sign-up?exp_homepage-hero-infra=test");
+  const url = new URL("https://console.kumose.cc/sign-up?exp_homepage-hero-infra=test");
   syncExperimentParams(url, readExperimentVariants());
   assert.equal(url.searchParams.has("exp_homepage-hero-infra"), false);
 });
 
 test("puts one exp_ param per experiment on a Console link and drops stale ones", () => {
   const url = new URL(
-    "https://console.prisma.io/sign-up?utm_source=newsletter&exp_old=test&exp_homepage-hero=control",
+    "https://console.kumose.cc/sign-up?utm_source=newsletter&exp_old=test&exp_homepage-hero=control",
   );
 
   assert.equal(
@@ -164,5 +164,5 @@ test("puts one exp_ param per experiment on a Console link and drops stale ones"
     syncExperimentParams(url, { "homepage-hero": "test", "postgres-page": "control" }),
     false,
   );
-  assert.equal(syncExperimentParams(new URL("https://console.prisma.io/login"), {}), false);
+  assert.equal(syncExperimentParams(new URL("https://console.kumose.cc/login"), {}), false);
 });

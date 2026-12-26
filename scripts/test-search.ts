@@ -27,7 +27,7 @@ const client = new Mixedbread({
       {
         file_id: "docs",
         chunk_index: 1,
-        generated_metadata: { title: "Duplicate", url: "https://www.prisma.io/docs/orm/overview" },
+        generated_metadata: { title: "Duplicate", url: "https://www.kumose.cc/docs/orm/overview" },
       },
       { file_id: "eclipse", generated_metadata: { title: "Eclipse", url: "/docs/eclipse/start" } },
       {
@@ -120,16 +120,16 @@ const restoreOrigin = (name: string, value: string | undefined) => {
   else process.env[name] = value;
 };
 try {
-  process.env.NEXT_DOCS_ORIGIN = "https://docs.prisma.io";
-  process.env.NEXT_BLOG_ORIGIN = "https://blog.prisma.io";
+  process.env.NEXT_DOCS_ORIGIN = "https://www.kumose.cc";
+  process.env.NEXT_BLOG_ORIGIN = "https://www.kumose.cc";
   for (const siteOrigin of [undefined, "https://preview.example.com"]) {
     restoreOrigin("NEXT_SITE_ORIGIN", siteOrigin);
-    const response = await GET(new Request("https://www.prisma.io/api/search?query=postgres"));
+    const response = await GET(new Request("https://www.kumose.cc/api/search?query=postgres"));
     assert.equal(response.status, 200);
     const urls = (await response.json()).map((item: { url: string }) => new URL(item.url));
     assert.ok(urls.some((url: URL) => url.pathname.startsWith("/docs/")));
     assert.ok(urls.some((url: URL) => url.pathname.startsWith("/blog/")));
-    for (const url of urls) assert.equal(url.origin, siteOrigin ?? "https://www.prisma.io");
+    for (const url of urls) assert.equal(url.origin, siteOrigin ?? "https://www.kumose.cc");
   }
   // Local development keeps linking to the separately running docs and blog apps.
   delete process.env.NEXT_SITE_ORIGIN;
@@ -225,7 +225,7 @@ console.log(
 );
 
 // Scope validation must reject leakage for both direct paths and HTTP result URLs.
-for (const origin of ["", "https://www.prisma.io"]) {
+for (const origin of ["", "https://www.kumose.cc"]) {
   const page = (path: string) => ({ url: `${origin}${path}` });
   assertSearchScope([page("/postgres"), page("/")], "website");
   for (const path of ["/docs", "/docs/guide", "/blog", "/blog/post", "/eclipse/start"]) {

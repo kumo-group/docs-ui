@@ -59,9 +59,9 @@ function resultFromChunk(item: Chunk): SortedResult | undefined {
   try {
     const url = new URL(
       raw.startsWith("/") || /^https?:\/\//.test(raw) ? raw : `/${raw}`,
-      "https://www.prisma.io",
+      "https://www.kumose.cc",
     );
-    if (url.origin !== "https://www.prisma.io") return;
+    if (url.origin !== "https://www.kumose.cc") return;
     path = url.pathname;
   } catch {
     return;
@@ -130,7 +130,7 @@ export function createUnifiedSearch(getClient: () => Mixedbread) {
       return Response.json({ error: "Invalid search source." }, { status: 400 });
     const local = ["localhost", "127.0.0.1"].includes(url.hostname);
     const site =
-      process.env.NEXT_SITE_ORIGIN || (local ? "http://localhost:3000" : "https://www.prisma.io");
+      process.env.NEXT_SITE_ORIGIN || (local ? "http://localhost:3000" : "https://www.kumose.cc");
     // NEXT_DOCS_ORIGIN and NEXT_BLOG_ORIGIN are the site's rewrite targets, not public URLs.
     // Outside local development, docs and blog pages are linked under the site origin.
     const origins = {

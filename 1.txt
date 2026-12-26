@@ -1,11 +1,11 @@
-[2026-12-26T07:07:13.155Z] Preparing docs-ui dist build
-[2026-12-26T07:07:13.165Z] Generated tsdown.config.ts with 68 entries
-[2026-12-26T07:07:13.167Z] Generated 77 package exports
-[2026-12-26T07:07:13.167Z] Running tsdown build
-[2026-12-26T07:07:14.107Z] tsdown build completed
-[2026-12-26T07:07:14.108Z] Copying static files into dist
-[2026-12-26T07:07:14.268Z] Adjusted published globals.css @source
-[2026-12-26T07:07:14.269Z] Static files copied
-[2026-12-26T07:07:14.269Z] Verified 7 required static files
-[2026-12-26T07:07:14.269Z] Verified 398 asset files
-[2026-12-26T07:07:14.270Z] Build completed successfully
+[2026-12-26T07:59:13.783Z] Preparing docs-ui dist build
+[2026-12-26T07:59:13.790Z] Generated tsdown.config.ts with 66 entries
+[2026-12-26T07:59:13.792Z] Generated 75 package exports
+[2026-12-26T07:59:13.792Z] Running tsdown build
+[2026-12-26T07:59:16.743Z] tsdown build completed
+[2026-12-26T07:59:16.744Z] Copying static files into dist
+[2026-12-26T07:59:16.873Z] Adjusted published globals.css @source
+[2026-12-26T07:59:16.873Z] Static files copied
+[2026-12-26T07:59:16.874Z] Verified 7 required static files
+[2026-12-26T07:59:16.874Z] Verified 398 asset files
+[2026-12-26T07:59:16.874Z] Build completed successfully

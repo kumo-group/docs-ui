@@ -6,7 +6,7 @@
  * stored without consent, like the UTM params in `utm.ts`.
  */
 export const EXPERIMENT_STORAGE_KEY = "kumo_experiment_variants";
-const LEGACY_EXPERIMENT_STORAGE_KEY = "prisma_experiment_variants";
+const LEGACY_EXPERIMENT_STORAGE_KEY = "kumo_experiment_variants";
 /** One `exp_<flag-key>=<variant>` param per experiment on Console links. */
 export const EXPERIMENT_PARAM_PREFIX = "exp_";
 /** Same window as the stored UTM attribution. */

@@ -2,14 +2,14 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it, mock } from "node:test";
 import { createNewsletterRoute } from "./newsletter-route";
 
-const ALLOWED_ORIGINS = ["https://prisma.io", "https://www.prisma.io"] as const;
+const ALLOWED_ORIGINS = ["https://kumose.cc", "https://www.kumose.cc"] as const;
 
 function createRoute() {
   return createNewsletterRoute({ allowedOrigins: ALLOWED_ORIGINS, source: "website" });
 }
 
-function postRequest(body: string, origin = "https://www.prisma.io") {
-  return new Request("https://www.prisma.io/api/newsletter", {
+function postRequest(body: string, origin = "https://www.kumose.cc") {
+  return new Request("https://www.kumose.cc/api/newsletter", {
     method: "POST",
     headers: { "content-type": "application/json", origin },
     body,
@@ -48,14 +48,14 @@ describe("createNewsletterRoute", () => {
   it("echoes an allowed origin and varies on Origin", () => {
     const route = createRoute();
     const response = route.OPTIONS(
-      new Request("https://prisma.io/api/newsletter", {
+      new Request("https://kumose.cc/api/newsletter", {
         method: "OPTIONS",
-        headers: { origin: "https://prisma.io" },
+        headers: { origin: "https://kumose.cc" },
       }),
     );
 
     assert.equal(response.status, 200);
-    assert.equal(response.headers.get("Access-Control-Allow-Origin"), "https://prisma.io");
+    assert.equal(response.headers.get("Access-Control-Allow-Origin"), "https://kumose.cc");
     assert.equal(response.headers.get("Vary"), "Origin");
   });
 
@@ -65,7 +65,7 @@ describe("createNewsletterRoute", () => {
     const headerVariants: HeadersInit[] = [{ origin: "https://evil.example" }, {}];
     for (const headers of headerVariants) {
       const response = route.OPTIONS(
-        new Request("https://prisma.io/api/newsletter", { method: "OPTIONS", headers }),
+        new Request("https://kumose.cc/api/newsletter", { method: "OPTIONS", headers }),
       );
       assert.equal(response.headers.get("Access-Control-Allow-Origin"), ALLOWED_ORIGINS[0]);
     }
@@ -77,7 +77,7 @@ describe("createNewsletterRoute", () => {
 
     assert.equal(response.status, 400);
     assert.deepEqual(await response.json(), { error: "A valid JSON body is required" });
-    assert.equal(response.headers.get("Access-Control-Allow-Origin"), "https://www.prisma.io");
+    assert.equal(response.headers.get("Access-Control-Allow-Origin"), "https://www.kumose.cc");
   });
 
   it("rejects missing, non-string, and invalid email values", async () => {
@@ -155,8 +155,8 @@ describe("createNewsletterRoute", () => {
   it("responds 405 to GET with an Allow header", () => {
     const route = createRoute();
     const response = route.GET(
-      new Request("https://prisma.io/api/newsletter", {
-        headers: { origin: "https://prisma.io" },
+      new Request("https://kumose.cc/api/newsletter", {
+        headers: { origin: "https://kumose.cc" },
       }),
     );
 

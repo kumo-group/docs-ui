@@ -15,7 +15,7 @@ import type { ShikiTransformer } from "shiki";
  * var(--shiki-light) }` plus a `.dark` override. That is 50 bytes per token,
  * and because the rendered HTML is duplicated in the RSC flight payload every
  * token is paid for twice. On
- * `/docs/orm/v7/reference/prisma-client-reference` that was 6,129 tokens =
+ * `/docs/orm/v7/reference/kumo-client-reference` that was 6,129 tokens =
  * 341 KB of `style` attributes plus 374 KB of the same thing in the payload,
  * for a grand total of **eight** distinct declarations.
  *

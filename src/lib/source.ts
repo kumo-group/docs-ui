@@ -76,9 +76,8 @@ export function parseForwardedSource(value: string | null | undefined): Source |
 /** Campaign tags that name a site placement, not where the visitor came from. */
 const PLACEMENT_UTM_SOURCES = new Set([
   "docs",
-  "docs-v6",
   "website",
-  "prisma_blog",
+  "kumo_blog",
   "actions_guide",
   "kapa",
   "dataguide",

@@ -55,10 +55,10 @@ test("organic visitors do not receive paid properties", () => {
 test("forwards click IDs to Console and removes stale attribution there", () => {
   const attribution = mergeUtmAttribution(undefined, { gclid: "current" }, firstTime);
   assert.ok(attribution);
-  const internal = new URL("https://www.prisma.io/docs");
+  const internal = new URL("https://www.kumose.cc/docs");
   syncUtmAttribution(internal, attribution);
   assert.equal(internal.searchParams.has("gclid"), false);
-  const consoleUrl = new URL("https://console.prisma.io/?msclkid=old&first_msclkid=old");
+  const consoleUrl = new URL("https://console.kumose.cc/?msclkid=old&first_msclkid=old");
   syncUtmAttribution(consoleUrl, attribution, { includeFirstTouch: true });
   assert.equal(consoleUrl.searchParams.get("gclid"), "current");
   assert.equal(consoleUrl.searchParams.get("first_gclid"), "current");

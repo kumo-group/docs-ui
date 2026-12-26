@@ -76,4 +76,4 @@ export const SITE_SOCIALS = [
   { key: "bluesky", label: "Bluesky", href: SITE_SOCIAL_LINKS.bluesky },
 ] as const;
 
-export const SITE_CONTACT_EMAIL = "hello@prisma.io";
+export const SITE_CONTACT_EMAIL = "hello@kumose.cc";

@@ -6,7 +6,7 @@ export function assertSearchScope(
 ) {
   assert.ok(results.length, `${source}: no results`);
   for (const result of results) {
-    const path = new URL(result.url, "https://www.prisma.io").pathname;
+    const path = new URL(result.url, "https://www.kumose.cc").pathname;
     assert.ok(!/\/eclipse(?:\/|$)/.test(path), `Eclipse result returned: ${path}`);
     const actual = /^\/docs(?:\/|$)/.test(path)
       ? "docs"

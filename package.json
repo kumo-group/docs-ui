@@ -87,10 +87,6 @@
       "types": "./dist/components/og-image.d.ts",
       "import": "./dist/components/og-image.js"
     },
-    "./components/pdp-status": {
-      "types": "./dist/components/pdp-status.d.ts",
-      "import": "./dist/components/pdp-status.js"
-    },
     "./components/popover": {
       "types": "./dist/components/popover.d.ts",
       "import": "./dist/components/popover.js"
@@ -98,10 +94,6 @@
     "./components/post-card": {
       "types": "./dist/components/post-card.d.ts",
       "import": "./dist/components/post-card.js"
-    },
-    "./components/prisma-logo-menu": {
-      "types": "./dist/components/prisma-logo-menu.d.ts",
-      "import": "./dist/components/prisma-logo-menu.js"
     },
     "./components/quote": {
       "types": "./dist/components/quote.d.ts",
@@ -324,7 +316,7 @@
     "shiki": "^4.4.3",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.23.13",
-    "typescript": "^7.0.2",
+    "typescript": "^6.0.0",
     "@types/node": "^22.15.30",
     "tsdown": "0.23.8"
   },
