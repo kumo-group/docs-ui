@@ -1,5 +1,6 @@
 import {
   type AcquisitionTouch,
+  type AcquisitionOptions,
   acquisitionAtSignup,
   acquisitionCookieHeader,
   acquisitionEventProperties,
@@ -15,6 +16,7 @@ let entry: { referrer: string; hasCampaign: boolean; now: number } | undefined;
 export function captureBrowserAcquisition(
   surface: AcquisitionTouch[`surface`],
   analyticsConsent: boolean,
+  options: AcquisitionOptions = {},
 ): Record<string, string | number> {
   if (
     typeof document === `undefined` ||
@@ -47,13 +49,15 @@ export function captureBrowserAcquisition(
     };
     const snapshot = analyticsConsent
       ? mergeAcquisition(
-          readAcquisitionCookie(document.cookie),
-          observeAcquisition({ ...entry, surface, captureMethod: `browser` }),
+          readAcquisitionCookie(document.cookie, Date.now(), options),
+          observeAcquisition({ ...entry, surface, captureMethod: `browser`, internalDomains: options.internalDomains }),
         )
       : acquisitionAtSignup(undefined, false, surface);
     const cookie = acquisitionCookieHeader(
       analyticsConsent ? snapshot : undefined,
       window.location.hostname,
+      Date.now(),
+      options,
     );
     // Synchronous for navigation and browsers without Cookie Store.
     if (cookie) document.cookie = cookie;

@@ -1,7 +1,7 @@
 import { parse } from "tldts";
 import { z } from "zod/v3";
 
-export const ACQUISITION_COOKIE_NAME = `prisma_acquisition`;
+export const ACQUISITION_COOKIE_NAME = `kumo_acquisition`;
 export const ACQUISITION_MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000;
 export const ACQUISITION_MAX_ENCODED_LENGTH = 2500;
 
@@ -81,14 +81,26 @@ export const AcquisitionSnapshotSchema = z.object({
 export type AcquisitionSnapshot = z.infer<typeof AcquisitionSnapshotSchema>;
 
 /** Exact DNS boundaries keep lookalike domains from becoming self-referrals. */
-export function isInternalAcquisitionHost(host: string): boolean {
-  return [`prisma.io`, `prisma-data.net`, `prisma.sh`, `prismagraphql.com`, `prisma.build`].some(
-    (domain) => host === domain || host.endsWith(`.${domain}`),
-  );
+export function isInternalAcquisitionHost(
+  host: string,
+  internalDomains: readonly string[] = [],
+): boolean {
+  const normalizedHost = host.toLowerCase().replace(/\.$/, ``);
+  return internalDomains.some((value) => {
+    const domain = value.toLowerCase().replace(/^\./, ``).replace(/\.$/, ``);
+    return Boolean(domain) && (normalizedHost === domain || normalizedHost.endsWith(`.${domain}`));
+  });
+}
+
+export interface AcquisitionOptions {
+  internalDomains?: readonly string[];
+  cookieName?: string;
+  cookieDomain?: string;
 }
 
 export function normalizeReferrer(
   referrer: string,
+  options: AcquisitionOptions = {},
 ):
   | { kind: `external_referrer`; referrerHost: string; referrerDomain: string }
   | { kind: `app_referrer` }
@@ -103,7 +115,7 @@ export function normalizeReferrer(
       .toLowerCase()
       .replace(/\.$/, ``)
       .replace(/^www\./, ``);
-    if (isInternalAcquisitionHost(host)) return { kind: `unknown`, unknownReason: `internal_only` };
+    if (isInternalAcquisitionHost(host, options.internalDomains)) return { kind: `unknown`, unknownReason: `internal_only` };
     if (
       host === `accounts.google.com` ||
       (host === `github.com` && /^\/login(?:\/|$)/.test(url.pathname))
@@ -129,9 +141,10 @@ export function observeAcquisition(input: {
   surface: AcquisitionTouch[`surface`];
   captureMethod: `browser` | `request_header`;
   now?: number;
+  internalDomains?: readonly string[];
 }): AcquisitionTouch {
   const source = input.referrer
-    ? normalizeReferrer(input.referrer)
+    ? normalizeReferrer(input.referrer, { internalDomains: input.internalDomains })
     : input.hasCampaign
       ? { kind: `campaign_only` as const }
       : input.captureMethod === `browser`
@@ -155,6 +168,7 @@ export function observeAcquisition(input: {
 export function validateAcquisition(
   value: unknown,
   now = Date.now(),
+  options: AcquisitionOptions = {},
 ): AcquisitionSnapshot | undefined {
   const result = AcquisitionSnapshotSchema.safeParse(value);
   if (!result.success) return undefined;
@@ -176,7 +190,7 @@ export function validateAcquisition(
     )
       return undefined;
     if (touch.kind === `external_referrer`) {
-      const normalized = normalizeReferrer(`https://${touch.referrerHost}`);
+      const normalized = normalizeReferrer(`https://${touch.referrerHost}`, options);
       if (
         normalized.kind !== `external_referrer` ||
         normalized.referrerHost !== touch.referrerHost ||
@@ -197,8 +211,9 @@ export function mergeAcquisition(
   existing: AcquisitionSnapshot | undefined,
   touch: AcquisitionTouch,
   now = Date.now(),
+  options: AcquisitionOptions = {},
 ): AcquisitionSnapshot {
-  const valid = validateAcquisition(existing, now);
+  const valid = validateAcquisition(existing, now, options);
   const observedAt = touch.observedAt ? Date.parse(touch.observedAt) : now;
   // An internal navigation or OAuth callback is not a new acquisition touch.
   if (
@@ -223,16 +238,18 @@ export function mergeAcquisition(
 export function readAcquisitionCookie(
   cookie: string | null,
   now = Date.now(),
+  options: AcquisitionOptions = {},
 ): AcquisitionSnapshot | undefined {
   try {
+    const cookieName = options.cookieName ?? ACQUISITION_COOKIE_NAME;
     const values = (cookie ?? ``)
       .split(`;`)
       .map((part) => part.trim())
-      .filter((part) => part.startsWith(`${ACQUISITION_COOKIE_NAME}=`));
+      .filter((part) => part.startsWith(`${cookieName}=`));
     if (values.length !== 1) return undefined;
-    const encoded = values[0]?.slice(ACQUISITION_COOKIE_NAME.length + 1) ?? ``;
+    const encoded = values[0]?.slice(cookieName.length + 1) ?? ``;
     if (encoded.length > ACQUISITION_MAX_ENCODED_LENGTH) return undefined;
-    return validateAcquisition(JSON.parse(decodeURIComponent(encoded)), now);
+    return validateAcquisition(JSON.parse(decodeURIComponent(encoded)), now, options);
   } catch {
     return undefined;
   }
@@ -242,15 +259,20 @@ export function acquisitionCookieHeader(
   snapshot: AcquisitionSnapshot | undefined,
   hostname: string,
   now = Date.now(),
+  options: AcquisitionOptions = {},
 ): string | undefined {
-  const valid = snapshot && validateAcquisition(snapshot, now);
+  const valid = snapshot && validateAcquisition(snapshot, now, options);
   if (snapshot && !valid) return undefined;
   const value = valid ? encodeURIComponent(JSON.stringify(valid)) : ``;
   if (value.length > ACQUISITION_MAX_ENCODED_LENGTH) return undefined;
-  // Preview and localhost remain host-only; only the production parent is shared.
-  const domain =
-    hostname === `prisma.io` || hostname.endsWith(`.prisma.io`) ? `; Domain=prisma.io; Secure` : ``;
-  return `${ACQUISITION_COOKIE_NAME}=${value}; Path=/; SameSite=Lax; Max-Age=${valid ? Math.max(0, Math.floor((Date.parse(valid.expiresAt) - now) / 1000)) : 0}${domain}`;
+  // Host-only by default; callers may explicitly configure a shared parent domain.
+  const cookieName = options.cookieName ?? ACQUISITION_COOKIE_NAME;
+  const requestedDomain = options.cookieDomain?.toLowerCase().replace(/^\./, ``);
+  const normalizedHostname = hostname.toLowerCase();
+  const domain = requestedDomain &&
+    (normalizedHostname === requestedDomain || normalizedHostname.endsWith(`.${requestedDomain}`))
+    ? `; Domain=${requestedDomain}; Secure` : ``;
+  return `${cookieName}=${value}; Path=/; SameSite=Lax; Max-Age=${valid ? Math.max(0, Math.floor((Date.parse(valid.expiresAt) - now) / 1000)) : 0}${domain}`;
 }
 
 export function acquisitionEventProperties(

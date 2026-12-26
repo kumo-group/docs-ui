@@ -13,6 +13,7 @@ import {
 import { test } from "node:test";
 
 const now = Date.parse(`2026-10-14T10:00:00.000Z`);
+const testOptions = { internalDomains: [`prisma.io`, `prisma-data.net`, `prisma.sh`, `prismagraphql.com`, `prisma.build`], cookieDomain: `prisma.io` };
 const observe = (referrer: string, time = now) =>
   observeAcquisition({
     referrer,
@@ -20,6 +21,7 @@ const observe = (referrer: string, time = now) =>
     surface: `website`,
     captureMethod: `browser`,
     now: time,
+    internalDomains: testOptions.internalDomains,
   });
 const google = mergeAcquisition(
   undefined,
@@ -85,7 +87,7 @@ for (const [input, expected] of [
   ].map((input) => [input, { kind: `unknown`, unknownReason: `invalid_input` }] as const),
 ] as const) {
   test(`normalizes referrer ${input.slice(0, 80)}`, () =>
-    assert.deepEqual(normalizeReferrer(input), expected));
+    assert.deepEqual(normalizeReferrer(input, testOptions), expected));
 }
 
 test(`only observed browser emptiness establishes direct; campaigns never infer websites`, () => {
@@ -124,15 +126,15 @@ test(`an organic return replaces the latest external touch without changing firs
   assert.equal(returned.expiresAt, first.expiresAt);
   for (const referrer of [``, `https://console.prisma.io`, `https://accounts.google.com`]) {
     assert.deepEqual(
-      mergeAcquisition(returned, observe(referrer, now + 1000), now + 1000),
+      mergeAcquisition(returned, observe(referrer, now + 1000), now + 1000, testOptions),
       returned,
     );
   }
-  assert.deepEqual(mergeAcquisition(returned, first.firstObserved, now), returned);
+  assert.deepEqual(mergeAcquisition(returned, first.firstObserved, now, testOptions), returned);
 });
 
 test(`the fixed window expires and malformed, future or forged domains are rejected`, () => {
-  assert.equal(validateAcquisition(google, now + ACQUISITION_MAX_AGE_MS), undefined);
+  assert.equal(validateAcquisition(google, now + ACQUISITION_MAX_AGE_MS, testOptions), undefined);
   assert.equal(
     validateAcquisition(
       {
@@ -168,6 +170,7 @@ test(`the fixed window expires and malformed, future or forged domains are rejec
         },
       },
       now,
+      testOptions,
     ),
     undefined,
   );
@@ -176,22 +179,23 @@ test(`the fixed window expires and malformed, future or forged domains are rejec
     google,
     observe(`https://bing.com`, now + ACQUISITION_MAX_AGE_MS),
     now + ACQUISITION_MAX_AGE_MS,
+    testOptions,
   );
   assert.equal(renewed.firstObserved.referrerDomain, `bing.com`);
 });
 
 test(`cookie round-trip is bounded, unambiguous and production-domain scoped`, () => {
-  const header = acquisitionCookieHeader(google, `www.prisma.io`, now)!;
+  const header = acquisitionCookieHeader(google, `www.prisma.io`, now, testOptions)!;
   assert.ok(header.includes(`Domain=prisma.io; Secure`));
   assert.ok(!header.includes(`private`));
   const cookie = header.split(`;`)[0]!;
-  assert.deepEqual(readAcquisitionCookie(cookie, now), google);
-  assert.equal(readAcquisitionCookie(`${cookie}; ${cookie}`, now), undefined);
-  assert.equal(readAcquisitionCookie(`prisma_acquisition=%invalid`, now), undefined);
-  assert.equal(readAcquisitionCookie(`prisma_acquisition=${`x`.repeat(2501)}`, now), undefined);
-  assert.ok(!acquisitionCookieHeader(google, `prisma.io.example.com`, now)!.includes(`Domain=`));
-  assert.ok(!acquisitionCookieHeader(google, `localhost`, now)!.includes(`Domain=`));
-  assert.ok(acquisitionCookieHeader(undefined, `console.prisma.io`, now)!.includes(`Max-Age=0`));
+  assert.deepEqual(readAcquisitionCookie(cookie, now, testOptions), google);
+  assert.equal(readAcquisitionCookie(`${cookie}; ${cookie}`, now, testOptions), undefined);
+  assert.equal(readAcquisitionCookie(`kumo_acquisition=%invalid`, now, testOptions), undefined);
+  assert.equal(readAcquisitionCookie(`kumo_acquisition=${`x`.repeat(2501)}`, now, testOptions), undefined);
+  assert.ok(!acquisitionCookieHeader(google, `prisma.io.example.com`, now, testOptions)!.includes(`Domain=`));
+  assert.ok(!acquisitionCookieHeader(google, `localhost`, now, testOptions)!.includes(`Domain=`));
+  assert.ok(acquisitionCookieHeader(undefined, `console.prisma.io`, now, testOptions)!.includes(`Max-Age=0`));
 });
 
 test(`event-time snapshots exclude raw URLs, queries and campaign labels`, () => {

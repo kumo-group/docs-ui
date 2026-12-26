@@ -46,7 +46,7 @@ export interface SourceTouches {
 }
 
 export interface SourceSignals {
-  /** `acq_source` from an upstream prisma surface. Wins over everything else. */
+  /** `acq_source` from an upstream site surface. Wins over everything else. */
   forwarded?: string | null;
   utmSource?: string | null;
   utmMedium?: string | null;
@@ -54,6 +54,8 @@ export interface SourceSignals {
   clickIds?: Iterable<string>;
   /** `document.referrer` or the `Referer` header. Only its host is read. */
   referrer?: string | null;
+  /** Domains owned by the consuming site. */
+  internalDomains?: readonly string[];
 }
 
 export function isSource(value: unknown): value is Source {
@@ -75,7 +77,7 @@ export function parseForwardedSource(value: string | null | undefined): Source |
   return isObservedSource(normalized) ? normalized : undefined;
 }
 
-/** Campaign tags that name a prisma.io placement, not where the visitor came from. */
+/** Campaign tags that name a site placement, not where the visitor came from. */
 const PLACEMENT_UTM_SOURCES = new Set([
   "docs",
   "docs-v6",
@@ -107,7 +109,6 @@ const EXACT_UTM_SOURCES: Record<string, Source> = {
   "create-db-frontend": "dev_tool",
   create_db_web: "dev_tool",
   cli: "dev_tool",
-  "prisma-cli": "dev_tool",
   vscode: "dev_tool",
   vercel: "vercel",
 };
@@ -143,15 +144,6 @@ function classifyClickIds(clickIds: Iterable<string> | undefined): Source | unde
   const present = new Set(clickIds);
   return CLICK_ID_SOURCES.find(([key]) => present.has(key))?.[1];
 }
-
-/** prisma.io and the other domains we own. Same list as `isInternalAcquisitionHost`. */
-const INTERNAL_DOMAINS = [
-  "prisma.io",
-  "prisma-data.net",
-  "prisma.sh",
-  "prismagraphql.com",
-  "prisma.build",
-];
 
 const EXACT_REFERRER_HOSTS: Record<string, Source> = {
   "chatgpt.com": "chatgpt",
@@ -223,12 +215,15 @@ function referrerHost(referrer: string): { host: string; app: boolean; path: str
  * The source a referrer host names, or `undefined` when it names none: no
  * referrer, an invalid one, one of our own domains, or a sign-in page.
  */
-function classifyReferrer(referrer: string | null | undefined): Source | undefined {
+function classifyReferrer(referrer: string | null | undefined, internalDomains: readonly string[] = []): Source | undefined {
   const parsed = referrerHost(referrer ?? "");
   if (!parsed) return undefined;
   const { host, app, path } = parsed;
   if (app) return lookup(APP_REFERRERS, host) ?? "other";
-  if (INTERNAL_DOMAINS.some((domain) => host === domain || host.endsWith(`.${domain}`))) {
+  if (internalDomains.some((value) => {
+    const domain = value.toLowerCase().replace(/^\./, "").replace(/\.$/, "");
+    return Boolean(domain) && (host === domain || host.endsWith(`.${domain}`));
+  })) {
     return undefined;
   }
   // A sign-in page sent the visitor back, not a link. The path is only read
@@ -263,7 +258,7 @@ export function classifySource(signals: SourceSignals): Source {
     signals.utmMedium?.trim().toLowerCase() ?? "",
   );
   return (
-    utm ?? classifyClickIds(signals.clickIds) ?? classifyReferrer(signals.referrer) ?? "direct"
+    utm ?? classifyClickIds(signals.clickIds) ?? classifyReferrer(signals.referrer, signals.internalDomains) ?? "direct"
   );
 }
 
@@ -272,7 +267,7 @@ export const CLICK_ID_KEYS: readonly string[] = CLICK_ID_SOURCES.map(([key]) => 
 
 /**
  * The first and last touch a set of query params carries: `acq_source` and
- * `first_acq_source` from an upstream prisma surface, else the campaign tags
+ * `first_acq_source` from an upstream site surface, else the campaign tags
  * and click ids (`utm_*`, `first_utm_*`, `gclid`, `first_gclid`, ...). The
  * referrer, when given, belongs to the last touch. A first touch the params do
  * not name is the last touch.
@@ -280,6 +275,7 @@ export const CLICK_ID_KEYS: readonly string[] = CLICK_ID_SOURCES.map(([key]) => 
 export function sourceFromParams(
   params: URLSearchParams,
   referrer?: string | null,
+  options: { internalDomains?: readonly string[] } = {},
 ): { first: Source; last: Source } {
   const last = classifySource({
     forwarded: params.get(SOURCE_PARAM),
@@ -287,6 +283,7 @@ export function sourceFromParams(
     utmMedium: params.get("utm_medium"),
     clickIds: CLICK_ID_KEYS.filter((key) => params.get(key)),
     referrer,
+    internalDomains: options.internalDomains,
   });
   const first = classifySource({
     forwarded: params.get(FIRST_SOURCE_PARAM),

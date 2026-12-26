@@ -9,7 +9,7 @@ import {
 } from "./source";
 
 /**
- * First- and last-touch source, kept apart from `prisma_utm_attribution`.
+ * First- and last-touch source, kept apart from `utm_attribution`.
  *
  * That record's validity, its first touch and its 90-day clock are all tied to
  * campaign tags, and any active record changes how Console links are rewritten.
@@ -17,7 +17,7 @@ import {
  * its own 90-day clock. It holds two values from the fixed list and two
  * timestamps, never a referrer, so it is stored without consent like the tags.
  */
-export const SOURCE_STORAGE_KEY = "prisma_source";
+export const SOURCE_STORAGE_KEY = "kumo_source";
 const SOURCE_MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000;
 
 interface StoredSource extends SourceTouches {
@@ -92,7 +92,7 @@ function readStoredRecord(): StoredSource | undefined {
 }
 
 /**
- * The entry referrer unless it is this site itself. prisma.io hosts are
+ * The entry referrer unless it is this site itself. configured internal hosts are
  * skipped by the classifier; this also covers previews and local servers.
  */
 function externalEntryReferrer() {
@@ -128,13 +128,13 @@ function campaignSignals(params: URLSearchParams) {
 }
 
 /**
- * Classifies this page's touch and records it in `prisma_source`. The entry
+ * Classifies this page's touch and records it in `kumo_source`. The entry
  * referrer and the entry URL's campaign count once per document; later calls
  * only add a touch when the URL carries campaign signals this document has not
  * recorded yet, so an old tab never replays its campaign over a newer touch
  * from another tab. Returns the stored first and last source.
  */
-export function captureSourceTouch(): SourceTouches | undefined {
+export function captureSourceTouch(options: { internalDomains?: readonly string[] } = {}): SourceTouches | undefined {
   if (typeof window === "undefined") return undefined;
   const params = new URLSearchParams(window.location.search);
   if (sessionRecord && !isFresh(sessionRecord.firstSeenAt)) sessionRecord = undefined;
@@ -146,7 +146,7 @@ export function captureSourceTouch(): SourceTouches | undefined {
   entryClassified = true;
   consumedCampaign = signals;
 
-  const touch = sourceFromParams(params, isEntry ? externalEntryReferrer() : undefined);
+  const touch = sourceFromParams(params, isEntry ? externalEntryReferrer() : undefined, options);
   const merged = mergeSourceTouches(stored, touch);
   if (!merged?.first || !merged.last) return stored;
   if (record && record.first === merged.first && record.last === merged.last) {
